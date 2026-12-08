@@ -1,5 +1,8 @@
 ---
 title: "The Great Divergence In US Housing Prices"
+format:
+  html:
+    reference-location: document
 ---
 
 ```{r, loading-libraries-and-functions}
@@ -45,11 +48,31 @@ zillow_cleaned_us <- readRDS(here("pages", "project", "data", "cleaned", "zillow
 
 ```
 
+**Integrity Disclosure Statement:** I, Leo Furr, confirm that all work was written by my and without the assistance of AI. 
+
 ### Introduction
 
 - Explain about housing prices and their sharp rise have become central to affordability. 
 - Want to first look at housing prices at the aggregate, and then break it down by MSA, and compare housing prices to rental prices and construction prices (which areas have the biggest disparity between rentals and home prices? perhaps gives a clue on economic mobility and breaking out of a rental trap)
 - Look at how these trends have fluctuated over time
+
+If one were to consider the most significant political issues of today, affordability emerges as preeminent. In an exit poll after the most recent US midterm election, 60% of respondents reported “inflation and the cost of living” as a top-five most important issue that motivated their vote. (https://navigatorresearch.org/the-receipts-costs-drove-the-blue-wave/)  Jobs and the economy, closely intertwined with affordability, came in second at 39%. 
+
+The housing market’s daunting barrier to entry contributes heavily to the general malaise that people have about the economy and their future, and it is especially acute for younger generations. For many, owning a house is seen as inextricable with the American Dream (to illustrate: a white picket fence). Housing is not just aspirational because it is a consumption good, though, like a car or a flatscreen TV might be. Rather, it is an investment whose true worth comes from what can be reaped in the future. For so many Americans, it has been the vehicle for wealth accumulation, and through that, economic security. 
+
+As such, when the promise of a house slips away, so too does any hope in upward mobility. Housing is by and large a permanent fixture of people’s budgets. In other words, shelter, whether it be through owning a home or renting, is not viewed as discretionary. So when housing becomes more expensive, it crowds out the room in the rest of people’s budgets for other more discretionary items. This makes it especially disquieting for people when housing prices increase. 
+
+Although this has made it a cross-cutting national, and even global, pressure point for those who do not own homes, if housing prices have increased, it does not hurt everyone the same. When housing prices increase dramatically, people who own homes make a lot of money while people who do not feel left behind. Housing prices may therefore be a window into not wealth evaporation but wealth inequality. 
+
+Yet does that mean that everyone in the United States experiences it evenly? That is, are there regions where housing prices have exacerbated far worse than the rest of the country? And on the other side of that coin, are there areas where housing prices have relatively stagnated, or even become cheaper? Where housing prices have most dramatically increased, wealth inequality may follow. 
+
+I therefore use data from Zillow [exact source expanded upon] to dissect and disaggregate trends in housing in the United States over time. I look at three factors: housing prices, rental prices, and construction, and DO WHAT?
+
+I have two guiding questions as I begin to gauge the evolution of housing prices in the United States: 
+- What are the national trends in housing prices in the United States over time? Can I quantify the trend with a single number?
+- What can be gleaned from zooming in to the region-level data, and comparing housing prices with rental prices and construction prices?
+
+I am confident that if we have a more nuanced understanding of housing prices in the United States, we will be better equipped to understand inequality and, in turn, the political headwinds of our time.  
 
 ## Data Sources:
 
@@ -242,7 +265,7 @@ Housing price / rental price disparity index:
 
 ## References
 
-[^1]: Strain et al reference here
+[^1]: Strain et al. reference here
 
 
 
