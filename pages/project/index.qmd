@@ -227,7 +227,7 @@ save_plot_as_png(
 
 ![Caption Text](/pages/project/figs/const_prices_corr.png){width=80% fig-alt="This is alt-text for describing the plot for screen readers ..."}
 
-Note: I changed the alphas of the points to fade when further from the correlation, according to the findings of Strain et al. 
+Note: I changed the alphas of the points to fade when further from the correlation, according to the findings of Strain et al.[^1]
 
 The correlation between housing prices and construction is 0.12, which is counter to what I would expect if supply-and-demand were to hold true (more construction leads to more supply which decreases price).
 There are some issues with this plot, namely that sampling is not independent (multiple MSAs show up in different years). Also, construction likely has some sort of lagged effect, perhaps into the next month or the next year. I want to create a plot or edit the data to reflect this lag (and also make independence valid) by looking at the change in housing prices (perhaps relative to the national trend?) following construction. I have to think about it more. Also how I can control for larger metros.
@@ -239,6 +239,10 @@ Housing price / rental price disparity index:
 - Construct for each MSA a ratio of avg home price to rental price
 - Make a distribution graph of that (raincloud plot?)
 - Merge in population/income information, see if there is any relationship between this index and income per capita? 
+
+## References
+
+[^1]: Strain et al reference here
 
 
 
