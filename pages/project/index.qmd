@@ -58,15 +58,17 @@ zillow_cleaned_us <- readRDS(here("pages", "project", "data", "cleaned", "zillow
 
 If one were to consider the most significant political issues of today, affordability emerges as preeminent. In an exit poll after the most recent US midterm election, 60% of respondents reported “inflation and the cost of living” as a top-five most important issue that motivated their vote. (https://navigatorresearch.org/the-receipts-costs-drove-the-blue-wave/)  Jobs and the economy, closely intertwined with affordability, came in second at 39%. 
 
-The housing market’s daunting barrier to entry contributes heavily to the general malaise that people have about the economy and their future, and it is especially acute for younger generations. For many, owning a house is seen as inextricable with the American Dream (to illustrate: a white picket fence). Housing is not just aspirational because it is a consumption good, though, like a car or a flatscreen TV might be. Rather, it is an investment whose true worth comes from what can be reaped in the future. For so many Americans, it has been the vehicle for wealth accumulation, and through that, economic security. 
+The housing market’s daunting barrier to entry contributes heavily to the general malaise that people have about the economy and their future, and it is especially acute for younger generations. For many, owning a house is seen as inextricable with the American Dream (to illustrate: a white picket fence). Housing is not just aspirational because it is a consumption good, though, like a car or a flat-screen TV might be. Rather, it is an investment whose true worth comes from what can be reaped in the future. For so many Americans, it has been the vehicle for wealth accumulation, and through that, economic security. 
 
 As such, when the promise of a house slips away, so too does any hope in upward mobility. Housing is by and large a permanent fixture of people’s budgets. In other words, shelter, whether it be through owning a home or renting, is not viewed as discretionary. So when housing becomes more expensive, it crowds out the room in the rest of people’s budgets for other more discretionary items. This makes it especially disquieting for people when housing prices increase. 
 
-Although this has made it a cross-cutting national, and even global, pressure point for those who do not own homes, if housing prices have increased, it does not hurt everyone the same. When housing prices increase dramatically, people who own homes make a lot of money while people who do not feel left behind. Housing prices may therefore be a window into not wealth evaporation but wealth inequality. 
+Existing home sales reached a 16-yeear low: https://www.nytimes.com/2026/12/09/business/economy/home-sales-interest-rates.html 
+
+Although this has made it a cross-cutting national---and even global---pressure point for those who do not own homes, if housing prices have increased, it does not a blanket affliction. When housing prices increase dramatically, people who own homes make a lot of money while people who do not feel left behind. Housing prices may therefore be a window into not wealth evaporation but wealth inequality. 
 
 Yet does that mean that everyone in the United States experiences it evenly? That is, are there regions where housing prices have exacerbated far worse than the rest of the country? And on the other side of that coin, are there areas where housing prices have relatively stagnated, or even become cheaper? Where housing prices have most dramatically increased, wealth inequality may follow. 
 
-I therefore use data from Zillow [exact source expanded upon] to dissect and disaggregate trends in housing in the United States over time. I look at three factors: housing prices, rental prices, and construction, and DO WHAT?
+I consequently use data from Zillow [exact source expanded upon] to dissect and disaggregate trends in housing in the United States over time. I look at three factors: housing prices, rental prices, and construction, and DO WHAT?
 
 I have two guiding questions as I begin to gauge the evolution of housing prices in the United States: 
 - What are the national trends in housing prices in the United States over time? Can I quantify the trend with a single number?
@@ -74,18 +76,21 @@ I have two guiding questions as I begin to gauge the evolution of housing prices
 
 I am confident that if we have a more nuanced understanding of housing prices in the United States, we will be better equipped to understand inequality and, in turn, the political headwinds of our time.  
 
-## Data Sources:
+## Data:
 
-All my housing data comes from https://www.zillow.com/research/data/. I get my data for home values from the Zillow Home Value Index prices at the US level, which includes data at both the national level and at MSA granularity. The values are housing prices for all homes, smoothed and seasonally adjusted. 
+All my housing data is from https://www.zillow.com/research/data/. Home values are taken from the Zillow Home Value Index prices at the US level, which includes data at both the national level and at MSA granularity. The values are housing prices for all homes (including both single-family residences and co-ops), smoothed and seasonally adjusted. The value represents the typical home value in the 35th to 65th percentile. 
 
-The construction data looks at ____, while the rental prices look at _____
+I obtain rental data from Zillow's Zillow Observed Rent Index (ZORI). ZORI measures the typical rent price in an area, but it is weighted for the entire stock of housing so it is not dependent on what happens to be on the market during the tabulation. As with the housing prices data, it is smoothed and recorded for both single-family homes and for condos.  
 
-## Summary Statistics
+The data on new construction sales records the number of unique new construction homes that were sold. This measure, however, is not smoothed.
 
-Data Coverage: I have housing prices since January of 2000, but only have rental prices since January of 2015 and home construction since January of 2018. 
+I obotain data for the number of sales and the median sale price from Zillow ___.
 
-# AGGREGATE ANALYSIS
-## One Headline Number As The Title? Housing prices have increased ___ % over the past ___ years in the US
+For all data that uses prices, I convert the prices from nominal to real dollars using the FRED CPI data (https://fred.stlouisfed.org/series/CPIAUCSL). They are set to October 2026. 
+
+## AGGREGATE ANALYSIS
+
+# One Headline Number As The Title? Housing prices have increased ___ % over the past ___ years in the US
 
 ```{r, plot-agg-graph}
 #| echo: false
@@ -137,6 +142,14 @@ p_diff = change[2] / change[1] * 100
 
 At the aggregate, housing prices have increased from `r scales::dollar(change[1])` to `r scales::dollar(change[2])` from January of 2000 until September of this year, a **`r p_diff`%** difference. This headline number, however, conceals variation in price at more granular geographies, and I am yet to explore how housing prices intertwine with rental prices and construction amount. 
 
+## Digging Deeper...
+
+# Summary Statistics
+
+Data Coverage: I have housing prices since January of 2000, but only have rental prices since January of 2015 and home construction since January of 2018. 
+
+# Home Prices Distribution
+
 But how do the distributions of home value prices look? I want to use a histogram to look at this, as it can clearly show a distribution of a variable of discrete values. 
 
 ```{r, value hist}
@@ -179,8 +192,6 @@ At the MSA level, housing prices are very positively skewed, meaning most MSAs h
 ### Rental Prices in the US
 
 [PLACEHOLDER]
-
-## Digging Deeper... 
 
 Graph about the correlation between housing construction and home prices (are there clear affects on the supply-side on housing prices? What about rental prices?) Look at the aggregate and then also at the state/MSA
 - Use a varying alpha from the correlation line, directly annotate the r on the graph 
