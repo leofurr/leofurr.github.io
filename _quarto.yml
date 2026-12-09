@@ -1,6 +1,7 @@
 # _quarto.yml
 project:
   type: website
+  execute-dir: project
   
   output-dir: docs
   render:
@@ -25,7 +26,7 @@ website:
   navbar:
     left: # left side of navbar
       - href: index.qmd               # index/home page
-        text: "My Name or Site Title" # home page title (instead of title:)
+        text: "Leo Furr" # home page title (instead of title:)
       
       - href: now.qmd               # my now page
         text: Now                   # now page title
@@ -35,11 +36,11 @@ website:
         text: About                 # about page title
 
       # optional resume; comment out it not desired
-      - href: files/resume.pdf      # pdf file
+      - href: files/furr_resume.pdf      # pdf file
         text: Resume                 # resume page title
         
       # pages without a dropdown
-      - text: "Project Title"            # page text
+      - text: "The Great Divergence in Housing Princes (tentative)"            # page text
         href: pages/project/index.qmd    # projects listing page
         
       # pages with a dropdown

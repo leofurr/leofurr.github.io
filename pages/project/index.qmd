@@ -1,8 +1,5 @@
 ---
 title: "The Great Divergence In US Housing Prices"
-format:
-  html:
-    reference-location: document
 ---
 
 ```{r, loading-libraries-and-functions}
@@ -48,7 +45,7 @@ zillow_cleaned_us <- readRDS(here("pages", "project", "data", "cleaned", "zillow
 
 ```
 
-**Integrity Disclosure Statement:** I, Leo Furr, confirm that all work was written by my and without the assistance of AI. 
+**Integrity Disclosure Statement:** I, Leo Furr, confirm that all work was written by me and without the assistance of AI. 
 
 ### Introduction
 
@@ -84,13 +81,13 @@ I obtain rental data from Zillow's Zillow Observed Rent Index (ZORI). ZORI measu
 
 The data on new construction sales records the number of unique new construction homes that were sold. This measure, however, is not smoothed.
 
-I obotain data for the number of sales and the median sale price from Zillow ___.
+I obtain data for the number of sales and the median sale price from Zillow ___.
 
 For all data that uses prices, I convert the prices from nominal to real dollars using the FRED CPI data (https://fred.stlouisfed.org/series/CPIAUCSL). They are set to October 2026. 
 
-## AGGREGATE ANALYSIS
+## AGGREGATE ANALYSIS (Have to change to real $)
 
-# One Headline Number As The Title? Housing prices have increased ___ % over the past ___ years in the US
+### One Headline Number As The Title? Housing prices have increased ___ % over the past ___ years in the US
 
 ```{r, plot-agg-graph}
 #| echo: false

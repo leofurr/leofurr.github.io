@@ -67,34 +67,48 @@
     "href": "pages/project/index.html",
     "title": "The Great Divergence In US Housing Prices",
     "section": "",
-    "text": "Explain about housing prices and their sharp rise have become central to affordability.\nWant to first look at housing prices at the aggregate, and then break it down by MSA, and compare housing prices to rental prices and construction prices (which areas have the biggest disparity between rentals and home prices? perhaps gives a clue on economic mobility and breaking out of a rental trap)\nLook at how these trends have fluctuated over time"
+    "text": "Integrity Disclosure Statement: I, Leo Furr, confirm that all work was written by my and without the assistance of AI."
   },
   {
-    "objectID": "pages/project/index.html#data-sources",
-    "href": "pages/project/index.html#data-sources",
+    "objectID": "pages/project/index.html#data",
+    "href": "pages/project/index.html#data",
     "title": "The Great Divergence In US Housing Prices",
-    "section": "Data Sources:",
-    "text": "Data Sources:\nAll my housing data comes from https://www.zillow.com/research/data/. I get my data for home values from the Zillow Home Value Index prices at the US level, which includes data at both the national level and at MSA granularity. The values are housing prices for all homes, smoothed and seasonally adjusted.\nThe construction data looks at ____, while the rental prices look at _____"
+    "section": "Data:",
+    "text": "Data:\nAll my housing data is from https://www.zillow.com/research/data/. Home values are taken from the Zillow Home Value Index prices at the US level, which includes data at both the national level and at MSA granularity. The values are housing prices for all homes (including both single-family residences and co-ops), smoothed and seasonally adjusted. The value represents the typical home value in the 35th to 65th percentile.\nI obtain rental data from Zillow’s Zillow Observed Rent Index (ZORI). ZORI measures the typical rent price in an area, but it is weighted for the entire stock of housing so it is not dependent on what happens to be on the market during the tabulation. As with the housing prices data, it is smoothed and recorded for both single-family homes and for condos.\nThe data on new construction sales records the number of unique new construction homes that were sold. This measure, however, is not smoothed.\nI obtain data for the number of sales and the median sale price from Zillow ___.\nFor all data that uses prices, I convert the prices from nominal to real dollars using the FRED CPI data (https://fred.stlouisfed.org/series/CPIAUCSL). They are set to October 2026."
   },
   {
-    "objectID": "pages/project/index.html#summary-statistics",
-    "href": "pages/project/index.html#summary-statistics",
+    "objectID": "pages/project/index.html#aggregate-analysis",
+    "href": "pages/project/index.html#aggregate-analysis",
     "title": "The Great Divergence In US Housing Prices",
-    "section": "Summary Statistics",
-    "text": "Summary Statistics\nData Coverage: I have housing prices since January of 2000, but only have rental prices since January of 2015 and home construction since January of 2018."
-  },
-  {
-    "objectID": "pages/project/index.html#one-headline-number-as-the-title-housing-prices-have-increased-___-over-the-past-___-years-in-the-us",
-    "href": "pages/project/index.html#one-headline-number-as-the-title-housing-prices-have-increased-___-over-the-past-___-years-in-the-us",
-    "title": "The Great Divergence In US Housing Prices",
-    "section": "One Headline Number As The Title? Housing prices have increased ___ % over the past ___ years in the US",
-    "text": "One Headline Number As The Title? Housing prices have increased ___ % over the past ___ years in the US\n\n\n\n\nCaption Text\n\n\nAt the aggregate, housing prices have increased from $122,626 to $366,157 from January of 2000 until September of this year, a 298.6% difference. This headline number, however, conceals variation in price at more granular geographies, and I am yet to explore how housing prices intertwine with rental prices and construction amount.\nBut how do the distributions of home value prices look? I want to use a histogram to look at this, as it can clearly show a distribution of a variable of discrete values.\n\n At the MSA level, housing prices are very positively skewed, meaning most MSAs have a lower average housing price; although there are many MSAs with much higher Avg housing price.\n\nRental Prices in the US\n[PLACEHOLDER]"
+    "section": "AGGREGATE ANALYSIS",
+    "text": "AGGREGATE ANALYSIS"
   },
   {
     "objectID": "pages/project/index.html#digging-deeper",
     "href": "pages/project/index.html#digging-deeper",
     "title": "The Great Divergence In US Housing Prices",
     "section": "Digging Deeper…",
-    "text": "Digging Deeper…\nGraph about the correlation between housing construction and home prices (are there clear affects on the supply-side on housing prices? What about rental prices?) Look at the aggregate and then also at the state/MSA - Use a varying alpha from the correlation line, directly annotate the r on the graph\n\n\n\nCaption Text\n\n\nNote: I changed the alphas of the points to fade when further from the correlation, according to the findings of Strain et al. \nThe correlation between housing prices and construction is 0.12, which is counter to what I would expect if supply-and-demand were to hold true (more construction leads to more supply which decreases price). There are some issues with this plot, namely that sampling is not independent (multiple MSAs show up in different years). Also, construction likely has some sort of lagged effect, perhaps into the next month or the next year. I want to create a plot or edit the data to reflect this lag (and also make independence valid) by looking at the change in housing prices (perhaps relative to the national trend?) following construction. I have to think about it more. Also how I can control for larger metros."
+    "text": "Digging Deeper…"
+  },
+  {
+    "objectID": "pages/project/index.html#references",
+    "href": "pages/project/index.html#references",
+    "title": "The Great Divergence In US Housing Prices",
+    "section": "References",
+    "text": "References"
+  },
+  {
+    "objectID": "pages/project/index.html#footnotes",
+    "href": "pages/project/index.html#footnotes",
+    "title": "The Great Divergence In US Housing Prices",
+    "section": "Footnotes",
+    "text": "Footnotes\n\n\nStrain et al. reference here↩︎"
+  },
+  {
+    "objectID": "pages/project/index.html#aggregate-analysis-have-to-change-to-real",
+    "href": "pages/project/index.html#aggregate-analysis-have-to-change-to-real",
+    "title": "The Great Divergence In US Housing Prices",
+    "section": "AGGREGATE ANALYSIS (Have to change to real $)",
+    "text": "AGGREGATE ANALYSIS (Have to change to real $)\n\nOne Headline Number As The Title? Housing prices have increased ___ % over the past ___ years in the US\n\n\n\n\nCaption Text\n\n\nAt the aggregate, housing prices have increased from $122,626 to $366,157 from January of 2000 until September of this year, a 298.6% difference. This headline number, however, conceals variation in price at more granular geographies, and I am yet to explore how housing prices intertwine with rental prices and construction amount."
   }
 ]

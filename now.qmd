@@ -2,16 +2,7 @@
 title: "This is my now.qmd page title"
 ---
 
-This is a Quarto website.
-
-## This is a header
-
-With content ... 
-
-### And a sub-header 
-
-And more content ... 
-
+As of now: working on organizing data and subsequent cleaning of Zillow Housing Prices.
 
 [My Now page](now.qmd)
 
