@@ -201,6 +201,8 @@ p_diff_real = change[2] / change[1] * 100
 
 As it turns out, when accounting for the effects of inflation, housing prices still increased over the window from `r scales::dollar(change_real[1])` to `r scales::dollar(change_real[2])`, a difference of **`r p_diff`%**, but the increase appears much more affected by cyclical trends (the 2008 housing crisis, to wit), and less sharply upwards than the nominal graph portrays. Still, housing has indeed become more expensive now than compared to 2000, even when accounting for how much a dollar can buy during each time period. 
 
+But even equipped with this new insight into home values increasing even accounting for inflation,  
+
 
 # Summary Statistics
 
