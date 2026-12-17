@@ -15,6 +15,7 @@ library(ggthemes)
 library(scales)
 library(DescTools)
 library(stringr)
+library(ggdist)
 options(digits = 2)
 source(here("pages", "project", "src", "functions", "save_plot_as_png.R"))
 ```
@@ -224,7 +225,7 @@ p_hist <-
   zillow_cleaned_msa |>
   filter(year == 2026) |> 
   ggplot(mapping = aes(x = price_real)) +
-  geom_histogram() + 
+  geom_histogram(color = "cornflowerblue") + 
   labs(
     title = "Distribution of Avg Housing Prices per MSA, 2026, is Positively Skewed",
     x = "Price",
@@ -255,7 +256,7 @@ At the MSA level, housing prices are very positively skewed, meaning most MSAs h
 
 There may be some merit, however, to understanding how the distributions over time fluctuate. I therefore use violin plots for five-year along with the recommendation of Correll and Gleicher (2014) to show distributional data. The distributions are of means of each MSA area in a given year, so perhaps it does not perfectly reflect the intention of the plots for this paper (that is, to reflect repeated samples of the same population. In my graph, the samples are of different MSAs). Despite this, I believe they still can be used to understand how the distributions vary over time. 
 
-```{r, violin-box-prep}
+```{r, violin-prep}
 #| message: false
 #| warning: false
 #| include: false
@@ -264,13 +265,26 @@ There may be some merit, however, to understanding how the distributions over ti
 msa_annual <- zillow_cleaned_msa |>
   group_by(RegionID, year) |>
   summarize(price_real = mean(price_real, na.rm = TRUE), .groups = "drop")
+
+# one row per MSA per 5-year period: period average of real prices
+msa_period <- msa_annual |>
+  mutate(
+    start  = floor(year / 5) * 5,
+    period = if_else(start == 2025,
+                     "2025–2026",
+                     paste0(start, "–", start + 4))
+  ) |>
+  group_by(RegionID, period) |>
+  summarize(price_real = mean(price_real, na.rm = TRUE), .groups = "drop")
 ```
 
-```{r, value violin}
+
+```{r, violin-plot}
 #| message: false
 #| warning: false
 #| include: false
 
+# 5-year snapshots
 p_violin <- 
   msa_annual |>
   filter(year %in% seq(2000, 2025, by = 5)) |>
@@ -282,6 +296,22 @@ p_violin <-
     title = "Distribution of Avg Housing Prices per MSA, 2000–2025",
     subtitle = "Annual average per MSA, January 2026 dollars; dot = mean",
     x = "Year",
+    y = "Price",
+    caption = "Source: Zillow"
+  ) + 
+  theme_pander()
+
+# 5-year averages
+p_violin_period <- 
+  msa_period |>
+  ggplot(mapping = aes(x = period, y = price_real)) +
+  geom_violin(fill = "cornflowerblue") +
+  stat_summary(fun = mean, geom = "point", size = 2) +
+  scale_y_continuous(labels = scales::label_dollar()) +
+  labs(
+    title = "Distribution of Avg Housing Prices per MSA by 5-Year Period",
+    subtitle = "Period average per MSA, January 2026 dollars; dot = mean; 2025–2026 is a partial period",
+    x = "Period",
     y = "Price",
     caption = "Source: Zillow"
   ) + 
@@ -299,9 +329,19 @@ save_plot_as_png(
   plot = p_violin,
   file_name = "prices_violin.png"
 )
+
+save_plot_as_png(
+  plot = p_violin_period,
+  file_name = "prices_violin_period.png"
+)
 ```
 
 ![Caption Text](/pages/project/figs/prices_violin.png){width=80% fig-alt="This is alt-text for describing the plot for screen readers ..."}
+
+![Caption Text](/pages/project/figs/prices_violin_period.png){width=80% fig-alt="This is alt-text for describing the plot for screen readers ..."}
+
+The violin plots reveal how the distributions of average housing prices among each MSA have evolved over time. The height, driven by outliers, has indeed grown, but the distribution now spans wider than before as well. These patterns signal that the stock of housing is escaping a band where it may be more affordable, as more areas have housing prices that are being, on average, higher.
+
 ```{r, box-snap}
 #| message: false
 #| warning: false
@@ -380,7 +420,7 @@ save_plot_as_png(
 ```
 
 ![Caption Text](/pages/project/figs/p_box_period.png){width=80% fig-alt="This is alt-text for describing the plot for screen readers ..."}
-[DESCRIPTIONS OF BOX PLOTS AND VIOLIN PLOTS]
+The box plots corroborate the pattern of the violin plots. The expansion of the third quartile is especially interesting: within the past 6 years, it appears as if the houses between the 50th and 75th percentile are now more expensive than before. The increase in housing prices, then, perhaps is being driven by the upper houses leaving the lower-priced houses behind, implying some divergence is taking place. 
 
 ## Metros with the largest change over time
 
@@ -439,6 +479,57 @@ save_plot_as_png(plot = p_dumbbell, file_name = "prices_dumbbell.png")
 ```
 
 ![Caption Text](/pages/project/figs/prices_dumbbell.png){width=80% fig-alt="This is alt-text for describing the plot for screen readers ..."}
+## Median Sale Price Over Time
+
+```{r, med-sale-prep}
+#| message: false
+#| warning: false
+#| include: false
+
+# one row per MSA per year: annual average of real median sale price
+msa_sale_annual <- zillow_cleaned_msa |>
+  filter(year >= 2008) |>
+  group_by(RegionID, year) |>
+  summarize(
+    n_months = sum(!is.na(median_sale_price_real)),
+    median_sale_price_real = mean(median_sale_price_real, na.rm = TRUE),
+    .groups = "drop"
+  ) |>
+  filter(n_months >= 9)
+```
+
+```{r, med-sale-plot}
+
+#| message: false
+#| warning: false
+#| include: false
+
+p_sale_box <- 
+  msa_sale_annual |>
+  ggplot(mapping = aes(x = factor(year), y = median_sale_price_real)) +
+  geom_boxplot(fill = "paleturquoise", outlier.color = "firebrick") +
+  stat_summary(aes(group = 1), fun = median, geom = "line",
+               color = "royalblue", linewidth = 0.5) +
+  scale_y_continuous(labels = scales::label_dollar()) +
+  labs(
+    title = "Distribution of Median Sale Prices per MSA, 2008–2026",
+    subtitle = "Annual average per MSA, January 2026 dollars; line = median across MSAs",
+    x = "Year",
+    y = "Median Sale Price",
+    caption = "Source: Zillow"
+  ) +
+  theme_pander() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+
+```
+
+```{r}
+#| message: false
+#| warning: false
+#| include: false
+
+save_plot_as_png(plot = p_sale_box, file_name = "sale_price_box_time.png")
+```
 ### Rental Prices in the US
 
 [PLACEHOLDER]
@@ -516,7 +607,72 @@ Note: I changed the alphas of the points to fade when further from the correlati
 The correlation between housing prices and construction is 0.12, which is counter to what I would expect if supply-and-demand were to hold true (more construction leads to more supply which decreases price).
 There are some issues with this plot, namely that sampling is not independent (multiple MSAs show up in different years). Also, construction likely has some sort of lagged effect, perhaps into the next month or the next year. I want to create a plot or edit the data to reflect this lag (and also make independence valid) by looking at the change in housing prices (perhaps relative to the national trend?) following construction. I have to think about it more. Also how I can control for larger metros.
 
-# Buy-Rent Disparity Index
+
+## New construction share
+
+```{r, new_cons_share}
+
+start_yr <- 2018
+end_yr   <- 2025
+
+# share of sales that are new construction, pooled over the window
+msa_share <- zillow_cleaned_msa |>
+  filter(year >= start_yr, year <= end_yr) |>
+  group_by(RegionID, RegionName) |>
+  summarize(
+    sales        = sum(sales_count, na.rm = TRUE),
+    construction = sum(construction, na.rm = TRUE),
+    .groups = "drop"
+  ) |>
+  filter(sales > 0) |>
+  mutate(new_share = construction / sales)
+
+# real price growth over the same window
+msa_growth <- zillow_cleaned_msa |>
+  filter(year %in% c(start_yr, end_yr)) |>
+  group_by(RegionID, year) |>
+  summarize(price_real = mean(price_real, na.rm = TRUE), .groups = "drop") |>
+  group_by(RegionID) |>
+  summarize(
+    price_growth = price_real[year == end_yr] / price_real[year == start_yr] - 1,
+    .groups = "drop"
+  )
+
+p_share_growth <- 
+  msa_share |>
+  inner_join(msa_growth, by = "RegionID") |>
+  filter(is.finite(price_growth)) |>
+  ggplot(aes(x = new_share, y = price_growth)) +
+  geom_point(alpha = 0.6) +
+  geom_smooth(method = "lm", se = FALSE, color = "cornflowerblue") +
+  scale_x_continuous(labels = scales::label_percent()) +
+  scale_y_continuous(labels = scales::label_percent()) +
+  labs(
+    title = "New Construction Share of Sales vs. Real Home Price Growth per MSA",
+    subtitle = paste0(start_yr, "–", end_yr, ", real prices in January 2026 dollars"),
+    x = "New Construction Share of Sales",
+    y = "Real Home Price Growth",
+    caption = "Source: Zillow"
+  ) +
+  theme_pander()
+```
+
+```{r, saveplot-conshare}
+#| message: false
+#| warning: false
+#| include: false
+
+# save the plot as a .png file using the save_plot_as_png()
+save_plot_as_png(
+  plot = p_share_growth,
+  file_name = "share_growth.png"
+)
+```
+
+
+![Caption Text](/pages/project/figs/const_prices_corr.png){width=80% fig-alt="This is alt-text for describing the plot for screen readers ..."}
+
+## Buy-Rent Disparity Index
 
 Rental prices are obviously closely related to housing prices. However, it is perhaps the case that...
 Housing price / rental price disparity index:
@@ -524,6 +680,107 @@ Housing price / rental price disparity index:
 - Make a distribution graph of that (raincloud plot?)
 - Merge in population/income information, see if there is any relationship between this index and income per capita? 
 
+
+```{r, bri-setup}
+#| message: false
+#| warning: false
+#| include: false
+
+# US price-to-rent ratio per year (the benchmark)
+us_ratio <- zillow_cleaned_us |>
+  group_by(year) |>
+  summarize(price = mean(price, na.rm = TRUE),
+            rent  = mean(rent,  na.rm = TRUE),
+            .groups = "drop") |>
+  mutate(us_pr_ratio = price / (12 * rent)) |>
+  select(year, us_pr_ratio)
+
+# MSA price-to-rent ratio and disparity index per year
+msa_ratio <- zillow_cleaned_msa |>
+  group_by(RegionID, RegionName, year) |>
+  summarize(price = mean(price, na.rm = TRUE),
+            rent  = mean(rent,  na.rm = TRUE),
+            .groups = "drop") |>
+  filter(is.finite(price), is.finite(rent)) |>
+  mutate(pr_ratio = price / (12 * rent)) |>
+  left_join(us_ratio, by = "year") |>
+  mutate(bri = pr_ratio / us_pr_ratio * 100)
+```
+
+```{r, bri-hi-low}
+#| message: false
+#| warning: false
+#| include: false
+
+bri_yr <- 2025
+
+p_bri_ranked <- 
+  bind_rows(
+    msa_ratio |> filter(year == bri_yr) |> slice_max(bri, n = 15) |> mutate(group = "Highest"),
+    msa_ratio |> filter(year == bri_yr) |> slice_min(bri, n = 15) |> mutate(group = "Lowest")
+  ) |>
+  mutate(RegionName = fct_reorder(RegionName, bri)) |>
+  ggplot(aes(x = bri, y = RegionName)) +
+  geom_vline(xintercept = 100, linetype = "dashed", color = "grey50") +
+  geom_point(color = "cornflowerblue", size = 3) +
+  facet_wrap(~ group, ncol = 1, scales = "free_y") +
+  labs(
+    title = "Buy-Rent Disparity Index, Highest and Lowest MSAs",
+    subtitle = paste0(bri_yr, "; 100 = US price-to-rent ratio"),
+    x = "Buy-Rent Disparity Index",
+    y = NULL,
+    caption = "Source: Zillow"
+  ) +
+  theme_pander()
+
+```
+
+```{r, bri-raincloud}
+#| message: false
+#| warning: false
+#| include: false
+
+p_bri_raincloud <- 
+  msa_ratio |>
+  filter(year %in% c(2015, 2020, 2025)) |>
+  ggplot(aes(x = factor(year), y = pr_ratio)) +
+  stat_halfeye(adjust = 0.5, width = 0.6, justification = -0.2,
+               .width = 0, point_colour = NA, fill = "cornflowerblue") +
+  geom_boxplot(width = 0.12, outlier.shape = NA) +
+  stat_dots(side = "left", justification = 1.1, color = "grey40") +
+  coord_flip() +
+  labs(
+    title = "Distribution of Price-to-Rent Ratios Across MSAs",
+    subtitle = "Average home value ÷ annual rent",
+    x = "Year",
+    y = "Price-to-Rent Ratio (years of rent)",
+    caption = "Source: Zillow"
+  ) +
+  theme_pander()
+
+```
+
+```{r, saveplot-bris}
+#| message: false
+#| warning: false
+#| include: false
+
+# save the plot as a .png file using the save_plot_as_png()
+save_plot_as_png(
+  plot = p_bri_ranked,
+  file_name = "bri_ranked.png"
+)
+
+save_plot_as_png(
+  plot = p_bri_raincloud,
+  file_name = "bri_raincloud.png"
+)
+
+```
+
+![Caption Text](/pages/project/figs/bri_ranked.png){width=80% fig-alt="This is alt-text for describing the plot for screen readers ..."}
+
+![Caption Text](/pages/project/figs/bri_raincloud.png){width=80% fig-alt="This is alt-text for describing the plot for screen readers ..."}
 
 ## Notes
 Make caption text with source for each plot
