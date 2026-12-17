@@ -1,5 +1,5 @@
 ---
-title: "The Great Divergence In US Housing Prices"
+title: "The Great Divergence In US Housing Prices (tentative)"
 ---
 
 ```{r, loading-libraries-and-functions}
@@ -148,8 +148,6 @@ I proceed by evaluating the increase in housing prices in real dollars, and reca
 
 ### Nominal vs. Real dollars 
 
-## AGGREGATE ANALYSIS (Have to change to real $)
-
 ```{r, plot-agg-graph-real}
 #| echo: false
 #| message: false
@@ -194,21 +192,25 @@ save_plot_as_png(
 #| warning: false
 #| include: false
 
-change_real = range(zillow_cleaned_us$price_real)
-p_diff_real = change[2] / change[1] * 100
+us_real <- zillow_cleaned_us |>
+  filter(!is.na(price_real)) |>
+  arrange(date)
 
+start_real <- first(us_real$price_real)
+end_real   <- last(us_real$price_real)
+
+p_diff_real <- (end_real / start_real - 1) * 100
 ```
 
-As it turns out, when accounting for the effects of inflation, housing prices still increased over the window from `r scales::dollar(change_real[1])` to `r scales::dollar(change_real[2])`, a difference of **`r p_diff`%**, but the increase appears much more affected by cyclical trends (the 2008 housing crisis, to wit), and less sharply upwards than the nominal graph portrays. Still, housing has indeed become more expensive now than compared to 2000, even when accounting for how much a dollar can buy during each time period. 
+As it turns out, when accounting for the effects of inflation, housing prices still increased over the window from `r scales::dollar(start_real)` to `r scales::dollar(end_real)`, a difference of **`r p_diff_real`%**, but the increase appears much more affected by cyclical trends (the 2008 housing crisis, to wit), and less sharply upwards than the nominal graph portrays. Still, housing has indeed become more valuable now than compared to 2000, even when accounting for how much a dollar can buy during each time period, and the difference is not marginal.
 
-But even equipped with this new insight into home values increasing even accounting for inflation,  
+But even equipped with this new insight into home values increasing even accounting for inflation, there may be underlying differences in the distribution of housing prices per geographic area. I consequently study housing prices per Metropolitan Statistical Area (MSA) in the following graphs.
 
+## Summary Statistics
 
-# Summary Statistics
+Data Coverage Note: I have housing prices since January of 2000, but only have rental prices since January of 2015 and home construction since January of 2018. 
 
-Data Coverage: I have housing prices since January of 2000, but only have rental prices since January of 2015 and home construction since January of 2018. 
-
-# Home Prices Distribution
+## Home Prices Distribution, 2026
 
 But how do the distributions of home value prices look? I want to use a histogram to look at this, as it can clearly show a distribution of a variable of discrete values. 
 
@@ -221,12 +223,13 @@ But how do the distributions of home value prices look? I want to use a histogra
 p_hist <- 
   zillow_cleaned_msa |>
   filter(year == 2026) |> 
-  ggplot(mapping = aes(x = price)) +
+  ggplot(mapping = aes(x = price_real)) +
   geom_histogram() + 
   labs(
     title = "Distribution of Avg Housing Prices per MSA, 2026, is Positively Skewed",
     x = "Price",
-    y = "Count"
+    y = "Count",
+    caption = "Source: Zillow"
          ) + 
   theme_pander()
 
@@ -248,16 +251,194 @@ save_plot_as_png(
 
 ![Caption Text](/pages/project/figs/prices_histogram.png){width=80% fig-alt="This is alt-text for describing the plot for screen readers ..."}
 
-At the MSA level, housing prices are very positively skewed, meaning most MSAs have a lower average housing price; although there are many MSAs with a much higher average housing price.
+At the MSA level, housing prices are very positively skewed, meaning most MSAs have a lower average housing price; although there are many MSAs with a much higher average housing price. [EXPLAIN MORE]
 
-# Box plot or Violin Plot?
+There may be some merit, however, to understanding how the distributions over time fluctuate. I therefore use violin plots for five-year along with the recommendation of Correll and Gleicher (2014) to show distributional data. The distributions are of means of each MSA area in a given year, so perhaps it does not perfectly reflect the intention of the plots for this paper (that is, to reflect repeated samples of the same population. In my graph, the samples are of different MSAs). Despite this, I believe they still can be used to understand how the distributions vary over time. 
 
-I use violin plots along with the recommendation of Correll and Gleicher (2014) to show distributions. The distributions are of means of each MSA area, so perhaps it does not perfectly reflect the intention of the plots for this paper (that is, to reflect repeated samples of the same population. In my graph, the samples are of different MSAs). 
+```{r, violin-box-prep}
+#| message: false
+#| warning: false
+#| include: false
 
+# one row per MSA per year: annual average of real prices
+msa_annual <- zillow_cleaned_msa |>
+  group_by(RegionID, year) |>
+  summarize(price_real = mean(price_real, na.rm = TRUE), .groups = "drop")
+```
 
+```{r, value violin}
+#| message: false
+#| warning: false
+#| include: false
 
+p_violin <- 
+  msa_annual |>
+  filter(year %in% seq(2000, 2025, by = 5)) |>
+  ggplot(mapping = aes(x = factor(year), y = price_real)) +
+  geom_violin(fill = "grey80") +
+  stat_summary(fun = mean, geom = "point", size = 2) +
+  scale_y_continuous(labels = scales::label_dollar()) +
+  labs(
+    title = "Distribution of Avg Housing Prices per MSA, 2000–2025",
+    subtitle = "Annual average per MSA, January 2026 dollars; dot = mean",
+    x = "Year",
+    y = "Price",
+    caption = "Source: Zillow"
+  ) + 
+  theme_pander()
+```
 
+<!-- SAVE PLOT AS PNG -->
 
+```{r, saveplot-violin}
+#| message: false
+#| warning: false
+#| include: false
+
+save_plot_as_png(
+  plot = p_violin,
+  file_name = "prices_violin.png"
+)
+```
+
+![Caption Text](/pages/project/figs/prices_violin.png){width=80% fig-alt="This is alt-text for describing the plot for screen readers ..."}
+```{r, box-snap}
+#| message: false
+#| warning: false
+#| include: false
+
+p_box_snapshot <- 
+  msa_annual |>
+  filter(year %in% seq(2000, 2025, by = 5)) |>
+  ggplot(mapping = aes(x = factor(year), y = price_real)) +
+  geom_boxplot() +
+  scale_y_continuous(labels = scales::label_dollar()) +
+  labs(
+    title = "Distribution of Avg Housing Prices per MSA, 2000–2025",
+    subtitle = "Annual average per MSA, January 2026 dollars",
+    x = "Year",
+    y = "Price"
+  ) + 
+  theme_pander()
+
+```
+
+<!-- SAVE PLOT AS PNG -->
+
+```{r, saveplot-box-snap}
+#| message: false
+#| warning: false
+#| include: false
+
+save_plot_as_png(
+  plot = p_box_snapshot,
+  file_name = "p_box_snap.png"
+)
+```
+
+![Caption Text](/pages/project/figs/p_box_snap.png){width=80% fig-alt="This is alt-text for describing the plot for screen readers ..."}
+
+```{r, box-avgs}
+#| message: false
+#| warning: false
+#| include: false
+
+p_box_period <- 
+  msa_annual |>
+  mutate(
+    start  = floor(year / 5) * 5,
+    period = if_else(start == 2025,
+                     "2025–2026",
+                     paste0(start, "–", start + 4))
+  ) |>
+  group_by(RegionID, period) |>
+  summarize(price_real = mean(price_real, na.rm = TRUE), .groups = "drop") |>
+  ggplot(mapping = aes(x = period, y = price_real)) +
+  geom_boxplot() +
+  scale_y_continuous(labels = scales::label_dollar()) +
+  labs(
+    title = "Distribution of Avg Housing Prices per MSA by 5-Year Period",
+    subtitle = "Period average per MSA, January 2026 dollars; 2025–2026 is a partial period",
+    x = "Period",
+    y = "Price",
+    caption = "Source: zillow"
+  ) + 
+  theme_pander()
+```
+
+<!-- SAVE PLOT AS PNG -->
+
+```{r, saveplot-box-period}
+#| message: false
+#| warning: false
+#| include: false
+
+save_plot_as_png(
+  plot = p_box_period,
+  file_name = "p_box_period.png"
+)
+```
+
+![Caption Text](/pages/project/figs/p_box_periods.png){width=80% fig-alt="This is alt-text for describing the plot for screen readers ..."}
+[DESCRIPTIONS OF BOX PLOTS AND VIOLIN PLOTS]
+
+## Metros with the largest change over time
+
+```{r, metro-change}
+#| message: false
+#| warning: false
+#| include: false
+
+# annual average real price per MSA in 2000 and 2026, then the % change
+msa_change <- zillow_cleaned_msa |>
+  filter(year %in% c(2000, 2026)) |>
+  group_by(RegionID, RegionName, year) |>
+  summarize(price_real = mean(price_real, na.rm = TRUE), .groups = "drop") |>
+  pivot_wider(names_from = year, values_from = price_real, names_prefix = "y") |>
+  drop_na(y2000, y2026) |>
+  mutate(pct_change = y2026 / y2000 - 1) |>
+  slice_max(pct_change, n = 25) |>
+  mutate(RegionName = fct_reorder(RegionName, pct_change))
+
+# dumbbell plot with a legend and % change labels
+p_dumbbell <- 
+  msa_change |>
+  ggplot() +
+  geom_segment(aes(x = y2000, xend = y2026, y = RegionName, yend = RegionName),
+               color = "grey75", linewidth = 1.5) +
+  geom_point(aes(x = y2000, y = RegionName, color = "2000"), size = 3) +
+  geom_point(aes(x = y2026, y = RegionName, color = "2026"), size = 3) +
+  geom_text(aes(x = y2026, y = RegionName,
+                label = scales::label_percent(accuracy = 1)(pct_change)),
+            hjust = -0.3, size = 3) +
+  scale_color_manual(
+    name = "Year",
+    values = c("2000" = "red", "2026" = "blue")
+  ) +
+  scale_x_continuous(labels = scales::label_dollar(),
+                     expand = expansion(mult = c(0.05, 0.12))) +
+  labs(
+    title = "MSAs with the Largest Percent Increase in Real Home Values",
+    subtitle = "2000 to 2026, January 2026 dollars; labels show % change",
+    x = "Average Home Value",
+    y = NULL,
+    caption = "Source: Zillow"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "top")
+
+```
+
+```{r}
+#| message: false
+#| warning: false
+#| include: false
+
+save_plot_as_png(plot = p_dumbbell, file_name = "prices_dumbbell.png")
+
+```
+
+![Caption Text](/pages/project/figs/prices_dumbbell.png){width=80% fig-alt="This is alt-text for describing the plot for screen readers ..."}
 ### Rental Prices in the US
 
 [PLACEHOLDER]

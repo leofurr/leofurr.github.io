@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>The Great Divergence In US Housing Prices</title>
+<title>The Great Divergence In US Housing Prices (tentative)</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -156,7 +156,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">The Great Divergence In US Housing Prices</h1>
+<h1 class="title">The Great Divergence In US Housing Prices (tentative)</h1>
 </div>
 
 
@@ -216,10 +216,6 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="digging-deeper">Digging Deeper…</h2>
 <section id="nominal-vs.-real-dollars" class="level3">
 <h3 class="anchored" data-anchor-id="nominal-vs.-real-dollars">Nominal vs.&nbsp;Real dollars</h3>
-</section>
-</section>
-<section id="aggregate-analysis-have-to-change-to-real" class="level2">
-<h2 class="anchored" data-anchor-id="aggregate-analysis-have-to-change-to-real">AGGREGATE ANALYSIS (Have to change to real $)</h2>
 <!-- SAVE PLOT AS PNG -->
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -227,15 +223,16 @@ ul.task-list li input[type="checkbox"] {
 <figcaption>Caption Text</figcaption>
 </figure>
 </div>
-<p>As it turns out, when accounting for the effects of inflation, housing prices still increased over the window from NA to NA, a difference of <strong>298.6%</strong>, but the increase appears much more affected by cyclical trends (the 2008 housing crisis, to wit), and less sharply upwards than the nominal graph portrays. Still, housing has indeed become more expensive now than compared to 2000, even when accounting for how much a dollar can buy during each time period.</p>
-<p>But even equipped with this new insight into home values increasing even accounting for inflation,</p>
+<p>As it turns out, when accounting for the effects of inflation, housing prices still increased over the window from $244,437 to $367,440, a difference of <strong>50.32%</strong>, but the increase appears much more affected by cyclical trends (the 2008 housing crisis, to wit), and less sharply upwards than the nominal graph portrays. Still, housing has indeed become more valuable now than compared to 2000, even when accounting for how much a dollar can buy during each time period, and the difference is not marginal.</p>
+<p>But even equipped with this new insight into home values increasing even accounting for inflation, there may be underlying differences in the distribution of housing prices per geographic area. I consequently study housing prices per Metropolitan Statistical Area (MSA) in the following graphs.</p>
 </section>
-<section id="summary-statistics" class="level1">
-<h1>Summary Statistics</h1>
-<p>Data Coverage: I have housing prices since January of 2000, but only have rental prices since January of 2015 and home construction since January of 2018.</p>
 </section>
-<section id="home-prices-distribution" class="level1">
-<h1>Home Prices Distribution</h1>
+<section id="summary-statistics" class="level2">
+<h2 class="anchored" data-anchor-id="summary-statistics">Summary Statistics</h2>
+<p>Data Coverage Note: I have housing prices since January of 2000, but only have rental prices since January of 2015 and home construction since January of 2018.</p>
+</section>
+<section id="home-prices-distribution-2026" class="level2">
+<h2 class="anchored" data-anchor-id="home-prices-distribution-2026">Home Prices Distribution, 2026</h2>
 <p>But how do the distributions of home value prices look? I want to use a histogram to look at this, as it can clearly show a distribution of a variable of discrete values.</p>
 <!-- SAVE PLOT AS PNG -->
 <div class="quarto-figure quarto-figure-center">
@@ -244,13 +241,28 @@ ul.task-list li input[type="checkbox"] {
 <figcaption>Caption Text</figcaption>
 </figure>
 </div>
-<p>At the MSA level, housing prices are very positively skewed, meaning most MSAs have a lower average housing price; although there are many MSAs with a much higher average housing price.</p>
+<p>At the MSA level, housing prices are very positively skewed, meaning most MSAs have a lower average housing price; although there are many MSAs with a much higher average housing price. [EXPLAIN MORE]</p>
+<p>There may be some merit, however, to understanding how the distributions over time fluctuate. I therefore use violin plots for five-year along with the recommendation of Correll and Gleicher (2014) to show distributional data. The distributions are of means of each MSA area in a given year, so perhaps it does not perfectly reflect the intention of the plots for this paper (that is, to reflect repeated samples of the same population. In my graph, the samples are of different MSAs). Despite this, I believe they still can be used to understand how the distributions vary over time.</p>
+<!-- SAVE PLOT AS PNG -->
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../..\pages/project/figs/prices_violin.png" class="img-fluid figure-img" style="width:80.0%" alt="This is alt-text for describing the plot for screen readers ..."></p>
+<figcaption>Caption Text</figcaption>
+</figure>
+</div>
+<!-- SAVE PLOT AS PNG -->
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../..\pages/project/figs/p_box_snap.png" class="img-fluid figure-img" style="width:80.0%" alt="This is alt-text for describing the plot for screen readers ..."></p>
+<figcaption>Caption Text</figcaption>
+</figure>
+</div>
+<!-- SAVE PLOT AS PNG -->
+<p><img src="../..\pages/project/figs/p_box_periods.png" class="img-fluid" style="width:80.0%" alt="This is alt-text for describing the plot for screen readers ..."> [DESCRIPTIONS OF BOX PLOTS AND VIOLIN PLOTS]</p>
 </section>
-<section id="box-plot-or-violin-plot" class="level1">
-<h1>Box plot or Violin Plot?</h1>
-<p>I use violin plots along with the recommendation of Correll and Gleicher (2014) to show distributions. The distributions are of means of each MSA area, so perhaps it does not perfectly reflect the intention of the plots for this paper (that is, to reflect repeated samples of the same population. In my graph, the samples are of different MSAs).</p>
-<section id="rental-prices-in-the-us" class="level3">
-<h3 class="anchored" data-anchor-id="rental-prices-in-the-us">Rental Prices in the US</h3>
+<section id="metros-with-the-largest-change-over-time" class="level2">
+<h2 class="anchored" data-anchor-id="metros-with-the-largest-change-over-time">Metros with the largest change over time</h2>
+<p><img src="../..\pages/project/figs/prices_dumbbell.png" class="img-fluid" style="width:80.0%" alt="This is alt-text for describing the plot for screen readers ..."> ### Rental Prices in the US</p>
 <p>[PLACEHOLDER]</p>
 <p>Graph about the correlation between housing construction and home prices (are there clear affects on the supply-side on housing prices? What about rental prices?) Look at the aggregate and then also at the state/MSA - Use a varying alpha from the correlation line, directly annotate the r on the graph</p>
 <div class="quarto-figure quarto-figure-center">
@@ -261,7 +273,6 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <p>Note: I changed the alphas of the points to fade when further from the correlation, according to the findings of Strain et al.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
 <p>The correlation between housing prices and construction is 0.12, which is counter to what I would expect if supply-and-demand were to hold true (more construction leads to more supply which decreases price). There are some issues with this plot, namely that sampling is not independent (multiple MSAs show up in different years). Also, construction likely has some sort of lagged effect, perhaps into the next month or the next year. I want to create a plot or edit the data to reflect this lag (and also make independence valid) by looking at the change in housing prices (perhaps relative to the national trend?) following construction. I have to think about it more. Also how I can control for larger metros.</p>
-</section>
 </section>
 <section id="buy-rent-disparity-index" class="level1">
 <h1>Buy-Rent Disparity Index</h1>
