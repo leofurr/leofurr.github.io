@@ -102,7 +102,7 @@ p_agg <-
   ggplot(mapping = aes(x = date, y = price)) +
   geom_line() + 
   labs(
-    title = str_wrap("Average Housing Prices in the United States Increased Fourfold, 2000-2026", width = 40),
+    title = str_wrap("Average Housing Prices in the United States Increased Threefold, 2000-2026", width = 40),
     x = "Time",
     y = "Nominal Price, $USD",
     caption = "2000-2026. Dollars are nominal. Source: Zillow"
@@ -135,7 +135,7 @@ save_plot_as_png(
 #| include: false
 
 change = range(zillow_cleaned_us$price)
-p_diff = change[2] / change[1] * 100
+p_diff = ((change[2] / change[1]) - 1) * 100
 
 ```
  
@@ -275,7 +275,7 @@ p_violin <-
   msa_annual |>
   filter(year %in% seq(2000, 2025, by = 5)) |>
   ggplot(mapping = aes(x = factor(year), y = price_real)) +
-  geom_violin(fill = "grey80") +
+  geom_violin(fill = "cornflowerblue") +
   stat_summary(fun = mean, geom = "point", size = 2) +
   scale_y_continuous(labels = scales::label_dollar()) +
   labs(
@@ -379,7 +379,7 @@ save_plot_as_png(
 )
 ```
 
-![Caption Text](/pages/project/figs/p_box_periods.png){width=80% fig-alt="This is alt-text for describing the plot for screen readers ..."}
+![Caption Text](/pages/project/figs/p_box_period.png){width=80% fig-alt="This is alt-text for describing the plot for screen readers ..."}
 [DESCRIPTIONS OF BOX PLOTS AND VIOLIN PLOTS]
 
 ## Metros with the largest change over time
