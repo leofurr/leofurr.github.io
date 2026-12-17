@@ -1,5 +1,5 @@
 ---
-title: "The Great Divergence In US Housing Prices (tentative)"
+title: "Under the 'Hood of US Housing Prices"
 ---
 
 ```{r, loading-libraries-and-functions}
@@ -277,7 +277,6 @@ msa_period <- msa_annual |>
   group_by(RegionID, period) |>
   summarize(price_real = mean(price_real, na.rm = TRUE), .groups = "drop")
 ```
-
 
 ```{r, violin-plot}
 #| message: false
@@ -611,7 +610,10 @@ There are some issues with this plot, namely that sampling is not independent (m
 ## New construction share
 
 ```{r, new_cons_share}
-
+#| message: false
+#| warning: false
+#| include: false
+#| 
 start_yr <- 2018
 end_yr   <- 2025
 
@@ -669,8 +671,7 @@ save_plot_as_png(
 )
 ```
 
-
-![Caption Text](/pages/project/figs/const_prices_corr.png){width=80% fig-alt="This is alt-text for describing the plot for screen readers ..."}
+![Caption Text](/pages/project/figs/share_growth.png){width=80% fig-alt="This is alt-text for describing the plot for screen readers ..."}
 
 ## Buy-Rent Disparity Index
 
@@ -679,6 +680,9 @@ Housing price / rental price disparity index:
 - Construct for each MSA a ratio of avg home price to rental price
 - Make a distribution graph of that (raincloud plot?)
 - Merge in population/income information, see if there is any relationship between this index and income per capita? 
+
+I calculate the Buy-Rent Disparity Index by first...
+I normalize it to the US values by 
 
 
 ```{r, bri-setup}

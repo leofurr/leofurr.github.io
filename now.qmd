@@ -1,8 +1,18 @@
 ---
-title: "This is my now.qmd page title"
+title: "What I'm Working on Now"
 ---
 
-As of now: working on organizing data and subsequent cleaning of Zillow Housing Prices.
+**As of now:**
+
+- Senior thesis on the firm spatial expansion and industry diversity
+
+- Wrapping up housing prices research
+
+**Looking Ahead:**
+
+- Contributing to research on patent vintages
+
+- Extending research on firm spatial expansion, bridging to innovation
 
 [My Now page](now.qmd)
 
