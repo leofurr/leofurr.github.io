@@ -57,7 +57,7 @@ zillow_cleaned_us <- readRDS(here("pages", "project", "data", "cleaned", "zillow
 - Want to first look at housing prices at the aggregate, and then break it down by MSA, and compare housing prices to rental prices and construction prices (which areas have the biggest disparity between rentals and home prices? perhaps gives a clue on economic mobility and breaking out of a rental trap)
 - Look at how these trends have fluctuated over time
 
-If one were to consider the most significant political issues of today, affordability emerges as preeminent. In an exit poll after the most recent US midterm election, 60% of respondents reported “inflation and the cost of living” as a top-five most important issue that motivated their vote. (https://navigatorresearch.org/the-receipts-costs-drove-the-blue-wave/)  Jobs and the economy, closely intertwined with affordability, came in second at 39%. 
+If one were to consider the most significant political issues of today, affordability emerges as preeminent. In an exit poll after the most recent US midterm election, 60% of respondents reported “inflation and the cost of living” as a top-five most important issue that motivated their vote.[^1] Jobs and the economy, closely intertwined with affordability, came in second at 39%. 
 
 The housing market’s daunting barrier to entry contributes heavily to the general malaise that people have about affordability, the economy, and their future, and it is especially acute for younger generations. For many, owning a house with a "white picket fence" is seen as inextricable with the American Dream. Housing is not just aspirational because it is a consumption good, though, like a car or a flat-screen TV might be. Rather, it is an investment whose true worth comes from what can be reaped in the future, making it *the* vehicle for wealth accumulation, and through that, financial security. 
 
@@ -86,7 +86,7 @@ The data on new construction sales records the number of unique new construction
 
 I obtain data for the number of sales and the median sale price from Zillow's Salescount Nowcast.
 
-For all data that uses prices, I convert the prices from nominal to real dollars using the FRED CPI data (https://fred.stlouisfed.org/series/CPIAUCSL). They are set to October 2026. 
+For all data that uses prices, I convert the prices from nominal to real dollars using the [FRED CPI data](https://fred.stlouisfed.org/series/CPIAUCSL). They are set to October 2026. 
 
 ## AGGREGATE ANALYSIS
 
@@ -294,7 +294,7 @@ p_violin_period <-
   scale_y_continuous(labels = scales::label_dollar()) +
   labs(
     title = "Distribution of Avg Housing Prices per MSA by 5-Year Period",
-    subtitle = "Period average per MSA, January 2026 dollars; dot = mean; 2025–2026 is a partial period",
+    subtitle = "Period average per MSA, October 2026 dollars; dot = mean; 2025–2026 is a partial period",
     x = "Period",
     y = "Price",
     caption = "Source: Zillow"
@@ -340,7 +340,7 @@ p_box_period <-
   scale_y_continuous(labels = scales::label_dollar()) +
   labs(
     title = "Distribution of Avg Housing Prices per MSA by 5-Year Period",
-    subtitle = "Period average per MSA, January 2026 dollars; 2025–2026 is a partial period",
+    subtitle = "Period average per MSA, October 2026 dollars; 2025–2026 is a partial period",
     x = "Period",
     y = "Price",
     caption = "Source: zillow"
@@ -364,7 +364,7 @@ save_plot_as_png(
 ![Caption Text](/pages/project/figs/p_box_period.png){width=80% fig-alt="This is alt-text for describing the plot for screen readers ..."}
 Box plots of the same windows corroborate the pattern of the violin plots. Each plot shows the different quartiles: the first and fourth are fenced in by the whiskers, while the second and third lay within the box. The expansion of the third quartile is especially interesting: within the past 6 years, it appears as if the houses between the 50th and 75th percentile are now more expensive than before. The increase in housing prices, then, perhaps is being driven by the upper houses leaving the lower-priced houses behind, implying some divergence is taking place. 
 
-## Metros with the largest change over time
+## Metros With the Greatest Change in Price Over Time
 
 ```{r, metro-change}
 #| message: false
@@ -401,7 +401,7 @@ p_dumbbell <-
                      expand = expansion(mult = c(0.05, 0.12))) +
   labs(
     title = "MSAs with the Largest Percent Increase in Real Home Values",
-    subtitle = "2000 to 2026, January 2026 dollars; labels show % change",
+    subtitle = "2000 to 2026, October 2026 dollars; labels show % change",
     x = "Average Home Value",
     y = NULL,
     caption = "Source: Zillow"
@@ -422,7 +422,7 @@ save_plot_as_png(plot = p_dumbbell, file_name = "prices_dumbbell.png")
 
 ![Caption Text](/pages/project/figs/prices_dumbbell.png){width=80% fig-alt="This is alt-text for describing the plot for screen readers ..."}
 
-I wanted to better understand *which* metros changed the most over time. I used a dumbbell plot and plotted the 25 MSAs with the most percentage change in average housing prices from 2000 to 2025, to understand whether there was an immediately identifiable common identifier among the areas (such as all of them belonging to the same state).
+I wanted to better understand *which* metros changed the most over time. I used a dumbbell plot and plotted the 25 MSAs with the most percentage change in average housing prices from 2000 to 2025, to understand whether there was an immediately identifiable common identifier among the areas (such as all of them belonging to the same state). Although many include less pricey MSAs having average home prices around double what they were worth 10 year prior, others include more expensive areas such as Vineyard Haven, MA, and San Jose, CA (more on this one later). No clear pattern, then, can be drawn among the MSAs that grew the most. 
 
 ## Median Sale Price Over Time
 
@@ -452,12 +452,10 @@ p_sale_box <-
   msa_sale_annual |>
   ggplot(mapping = aes(x = factor(year), y = median_sale_price_real)) +
   geom_boxplot(fill = "cornflowerblue", outlier.color = "firebrick") +
-  stat_summary(aes(group = 1), fun = median, geom = "line",
-               color = "royalblue", linewidth = 0.1) +
   scale_y_continuous(labels = scales::label_dollar()) +
   labs(
-    title = "Distribution of Median Sale Prices per MSA, 2008–2026",
-    subtitle = "Annual average per MSA, January 2026 dollars; line = median across MSAs",
+    title = "Outliers in Median Sale Price Became More Exterme ",
+    subtitle = "Annual average per MSA, October 2026 dollars",
     x = "Year",
     y = "Median Sale Price",
     caption = "Source: Zillow"
@@ -476,77 +474,6 @@ save_plot_as_png(plot = p_sale_box, file_name = "sale_price_box_time.png")
 ```
 
 ![Caption Text](/pages/project/figs/sale_price_box_time.png){width=80% fig-alt="This is alt-text for describing the plot for screen readers ..."}
-
-### Rental Prices in the US
-
-Graph about the correlation between housing construction and home prices (are there clear affects on the supply-side on housing prices? What about rental prices?) Look at the aggregate and then also at the state/MSA
-- Use a varying alpha from the correlation line, directly annotate the r on the graph 
-
-```{r, construction-price corr}
-#| message: false
-#| warning: false
-#| include: false
-
-# One row per MSA per year
-msa_year <- zillow_cleaned_msa |>
-  filter(year >= 2018, !is.na(price), !is.na(construction)) |>
-  group_by(RegionID, RegionName, year) |>
-  summarise(price        = mean(price),
-            construction = mean(construction),
-            .groups = "drop") |>
-  mutate(price = pmin(pmax(price, quantile(price, 0.01)),
-                      quantile(price, 0.99)))
-
-# then fit, compute alpha and plot exactly as before
-fit <- lm(price ~ construction, data = msa_year)
-
-# Residuals from the regression line, in SD units, mapped to alpha
-fit <- lm(price ~ construction, data = msa_year)
-
-msa_year <- msa_year |>
-  mutate(resid_sd = abs(resid(fit)) / sd(resid(fit)),
-         alpha    = 0.25^resid_sd)
-
-r <- cor(msa_year$construction, msa_year$price)
-
-p_corr <- msa_year |>
-  ggplot(aes(x = construction, y = price)) +
-  geom_point(aes(alpha = alpha)) +
-  geom_smooth(method = "lm", se = FALSE) +
-  scale_alpha_identity() +
-  scale_y_continuous(labels = label_dollar()) +
-  labs(
-    title = "Construction and Price Correlation",
-    x = "Average Monthly New Construction Sales",
-    y = "Price, $",
-    caption = "Winsorized at 1% level"
-  ) +
-  theme_pander()
-
-p_corr <- p_corr +
-  annotate("text",
-           x = Inf, y = Inf,
-           label = paste0("r = ", round(r, 2)),
-           hjust = 1.1, vjust = 1.5,
-           size = 5)
-
-```
-
-```{r, saveplot-corr}
-#| message: false
-#| warning: false
-#| include: false
-
-# save the plot as a .png file using the save_plot_as_png()
-save_plot_as_png(
-  plot = p_corr,
-  file_name = "const_prices_corr.png"
-)
-```
-
-![Caption Text](/pages/project/figs/const_prices_corr.png){width=80% fig-alt="This is alt-text for describing the plot for screen readers ..."}
-
-Note: I changed the alphas of the points to fade when further from the correlation, according to the findings of Strain et al.[^3]
 
 The correlation between housing prices and construction is 0.12, which is counter to what I would expect if supply-and-demand were to hold true (more construction leads to more supply which decreases price).
 There are some issues with this plot, namely that sampling is not independent (multiple MSAs show up in different years). Also, construction likely has some sort of lagged effect, perhaps into the next month or the next year. I want to create a plot or edit the data to reflect this lag (and also make independence valid) by looking at the change in housing prices (perhaps relative to the national trend?) following construction. I have to think about it more. Also how I can control for larger metros.
@@ -613,7 +540,7 @@ p_share_growth <-
            size = 5) +
   labs(
     title = "New Construction Share of Sales vs. Real Home Price Growth per MSA",
-    subtitle = paste0(start_yr, "–", end_yr, ", real prices in January 2026 dollars"),
+    subtitle = paste0(start_yr, "–", end_yr, ", real prices in October 2026 dollars"),
     x = "New Construction Share of Sales",
     y = "Real Home Price Growth",
     caption = "Source: Zillow"
@@ -634,6 +561,9 @@ save_plot_as_png(
 ```
 
 ![Caption Text](/pages/project/figs/share_growth.png){width=80% fig-alt="This is alt-text for describing the plot for screen readers ..."}
+I calculate for each MSA the share of sales that are new construction and plot it against real home price growth on the scatterplot above. It aims to understand whether there is a correlation between the amount of new construction that is in an MSA and how much the prices homes are growing in a given period. The correlation coefficient is only 0.06, signaling that there is not an extreme association between these two variables.
+
+Note: I changed the alphas of the points to fade when further from the correlation, according to the findings of Strain et al.[^3]
 
 ## Buy-Rent Disparity Index
 
@@ -693,7 +623,6 @@ p_bri_ranked <-
 
 ```
 
-Observing some of the regions with the highest and lowest values reveals some interesting findings. San Jose ranks at the top, so we might expect other high-density, growing urban areas to follow. But then right behind comes Jackson, WY, Herber, UT, two skiing-heavy locations, and Ocean City, NJ, another tourist destination. Among the lowest rank rural areas, many of which are southern, but also including some from the Northeast and Midwest. Potential explanations can be drawn, but before any more conclusive patterns can be identified, it is worth examining how the distibutions of this index have changed over time. 
 
 ```{r, bri-raincloud}
 #| message: false
@@ -740,9 +669,12 @@ save_plot_as_png(
 ```
 
 ![Caption Text](/pages/project/figs/bri_ranked.png){width=80% fig-alt="This is alt-text for describing the plot for screen readers ..."}
-The figure above plots the indexes in raincloud plots across which are used to show the distribution
+Comparing the regions with the highest and lowest buy-rent disparity in 2025 reveals some interesting findings. San Jose ranks at the top, so we might expect other high-density, growing urban areas to follow. But then right behind comes Jackson, WY, Herber, UT, two skiing-heavy locations, and Ocean City, NJ, another tourist destination. Among the lowest rank rural areas, many of which are southern, but also including some from the Northeast and Midwest. Potential explanations can be drawn, but before any more conclusive patterns can be identified, it is worth examining how the distibutions of this index have changed over time. 
 
 ![Caption Text](/pages/project/figs/bri_raincloud.png){width=80% fig-alt="This is alt-text for describing the plot for screen readers ..."}
+
+The figure above plots the distribution of the buy-rent ratio, which is the same as the buy-rent disparity index except without the comparison to the national total. The median---shown in the boxplot---appears to shift rightwards over the two periods, representing an increase in home prices relative to rent prices within the same areas. The dots below each cloud and boxplot are where the individual estimates are. It should be noted that more metros are recorded in 2025 relative to 2020 and 2015, which is why there are more "raindrops" in 2025 compared to the other two periods. 
+
 ```{r, rentpriceco}
 #| message: false
 #| warning: false
@@ -812,23 +744,27 @@ save_plot_as_png(
 ```
 
 ![Caption Text](/pages/project/figs/price_rent_growth.png){width=80% fig-alt="This is alt-text for describing the plot for screen readers ..."}
+This scatterplot displays real rent growth compared to real rent growth from 2015 to 2025. I filled in each dot depending on its price to rent ratio in 2015. The color scheme is viridis, aligned with the findings with Liu and Heer (2018) on filling in values with color that changes consistently in both luminosity and hue.[^4] The plot reveals that in most MSAs, real home price growth outran real rent price growth, illuminating that rent is not necessarily increase at the same speed as home values in most areas. Furthermore, the price-to-rent ratio in 2015 is not displaying a clear pattern with how an MSA lands along each axis. 
 
-## Notes
-Make caption text with source for each plot
-Change titles
-Violin Plot
-Viridis for comparing averages (color is better for that according to _____)
-
+I label San Jose, here, to elucidate where the MSA with the greatest buy-rent disparity in 2025 lands, and it turns out that its home prices grew around 40% while its rent prices *declined*, in real dollars. 
 
 # Conclusion & Discussion
 
 The goal of this project was to excavate hidden patterns in US housing prices that aggregate statistics elide. Taking data at the aggregate at face value, calculating the increase in housing prices yields an increase of **`r p_diff`%** from 2000 to 2026. If one were to report this number in a news report, for instance, it would not be an incorrect calculation. 
 
-But, as I hope I have shown, its evaluative power is limited for several reasons, which I try to resolve.
+But, as I hope I have shown, its evaluative power is limited for several reasons, which I try to resolve. I first show how using real values eliminates the effect that inflation had on the increase in home prices, which reveals that homes have gotten approximately 50\% more expensive net inflation. Second, I examine at a more granular geography through comparing the distributions of home prices by MSAs. And third, I calculate an index to compare how expensive it is to buy a home versus rent a home in a given area compared to the national average, and I find that real home prices outran real rent prices in the last decade, which would not have been revealed solely examining home values. 
+
+The data visualized here reflects the complexity of the housing crisis as a whole. Many times throughout these plots, regions that many would view as dissimilar appeared together, such as rural and urban MSAs appearing among the regions whose housing prices grew the most, or whose housing prices are the most extreme relative to rent prices.  The solutions to the byzantine issue that is the housing crisis were not spotlighted here in this project, nor resolved. Ultimately, however, what is clear is that housing prices relative to rent has increased dramatically. We must consider how we can reconcile housing as our chief and ever-returning household investment while also being---and staying---attainable for all.
 
 ## References
 
-[^1]: Strain et al. reference here
+[^1]: Xu, A., Tang, T., & Smedley, A. (2026, November 17). The receipts: Costs drove the blue wave. Navigator Research. https://navigatorresearch.org/the-receipts-costs-drove-the-blue-wave/
+
+[^2] Correll and Gleicher (2014)
+
+[^3] Strain et al. reference here
+
+[^4] Liu and Heer (2018)
 
 
 
