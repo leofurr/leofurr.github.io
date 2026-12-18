@@ -40,25 +40,25 @@ website:
         text: Resume                 # resume page title
         
       # pages without a dropdown
-      - text: "The Great Divergence in Housing Princes (tentative)"            # page text
+      - text: "Under the (Neighbor)Hood of the US Housing Market"            # page text
         href: pages/project/index.qmd    # projects listing page
         
-      # pages with a dropdown
-      - text: "Project Title w/DD"       # page text
-        menu: 
-          - pages/project/page01.qmd     # the first page
-      # - pages/othername.qmd    # the second page
-
+      # # pages with a dropdown
+      # - text: "Project Title w/DD"       # page text
+      #   menu: 
+      #     - pages/project/page01.qmd     # the first page
+      # # - pages/othername.qmd    # the second page
+      # 
 
     right: # right side of navbar 
       - icon: github
-        href: https://mygithub.com/
+        href: https://github.com/leofurr
       - icon: linkedin
-        href: https://www.linkedin.com/school/claremont-mckenna-college/posts/?feedView=all
-      - icon: twitter-x
-        href: https://x.com/CMCnews
-      - icon: bluesky
-        href: https://bsky.app/profile/cmc.edu
+        href: https://www.linkedin.com/in/leo-furr/
+      # - icon: twitter-x
+      #   href: https://x.com/CMCnews
+      # - icon: bluesky
+      #   href: https://bsky.app/profile/cmc.edu
 #      - icon: rss
 #        href: blog.xml
         

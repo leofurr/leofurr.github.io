@@ -65,84 +65,84 @@
   {
     "objectID": "pages/project/index.html",
     "href": "pages/project/index.html",
-    "title": "Under the ’Hood of US Housing Prices",
+    "title": "Under the (Neighbor)Hood of the US Housing Market",
     "section": "",
     "text": "Integrity Disclosure Statement: I, Leo Furr, confirm that all work was written by me and without the assistance of AI."
   },
   {
     "objectID": "pages/project/index.html#data",
     "href": "pages/project/index.html#data",
-    "title": "Under the ’Hood of US Housing Prices",
+    "title": "Under the (Neighbor)Hood of the US Housing Market",
     "section": "Data:",
-    "text": "Data:\nAll my housing data is from https://www.zillow.com/research/data/. Home values are taken from the Zillow Home Value Index prices at the US level, which includes data at both the national level and at MSA granularity. The values are housing prices for all homes (including both single-family residences and co-ops), smoothed and seasonally adjusted. The value represents the typical home value in the 35th to 65th percentile.\nI obtain rental data from Zillow’s Zillow Observed Rent Index (ZORI). ZORI measures the typical rent price in an area, but it is weighted for the entire stock of housing so it is not dependent on what happens to be on the market during the tabulation. As with the housing prices data, it is smoothed and recorded for both single-family homes and for condos.\nThe data on new construction sales records the number of unique new construction homes that were sold. This measure, however, is not smoothed.\nI obtain data for the number of sales and the median sale price from Zillow ___.\nFor all data that uses prices, I convert the prices from nominal to real dollars using the FRED CPI data (https://fred.stlouisfed.org/series/CPIAUCSL). They are set to October 2026."
+    "text": "Data:\nAll my housing data is from Zillow. Home values are taken from the Zillow Home Value Index prices at the US level, which includes data at both the national level and at MSA granularity. The values are housing prices for all homes (including both single-family residences and co-ops), smoothed and seasonally adjusted. The value represents the typical home value in the 35th to 65th percentile.\nI obtain rental data from Zillow’s Zillow Observed Rent Index (ZORI). ZORI measures the typical rent price in an area, but it is weighted for the entire stock of housing so it is not dependent on what happens to be on the market during the tabulation. As with the housing prices data, it is smoothed and recorded for both single-family homes and for condos.\nThe data on new construction sales records the number of unique new construction homes that were sold. This measure, however, is not smoothed, so it is affected by the seasonality of the housing market (namely, natural rises in sales, construction, and rents in the warmer months).\nI obtain data for the number of sales and the median sale price from Zillow’s .\nFor all data that uses prices, I convert the prices from nominal to real dollars using the FRED CPI data (https://fred.stlouisfed.org/series/CPIAUCSL). They are set to October 2026."
   },
   {
     "objectID": "pages/project/index.html#aggregate-analysis",
     "href": "pages/project/index.html#aggregate-analysis",
-    "title": "Under the ’Hood of US Housing Prices",
+    "title": "Under the (Neighbor)Hood of the US Housing Market",
     "section": "AGGREGATE ANALYSIS",
     "text": "AGGREGATE ANALYSIS\n\n\n\n\nCaption Text\n\n\nAt the aggregate, housing prices have increased from $122,626 to $366,157 from January of 2000 until September of this year, a 198.6% difference. This is quite the change, and if this was a news article, would be the number reported—but it does not tell the full story. This headline number conceals variation in price at more granular geographies, and I am yet to explore how housing prices intertwine with rental prices and construction amount. Furthermore, this number does not count for inflation. That is, much of the increase is being caused by the depreciation in the currency being used to measure prices itself, not necessarily only an increase in the value (and thus the price) of a given house.\nI proceed by evaluating the increase in housing prices in real dollars, and recalculating this headline number, then follow by looking at how prices vary by geographical area."
   },
   {
     "objectID": "pages/project/index.html#digging-deeper",
     "href": "pages/project/index.html#digging-deeper",
-    "title": "Under the ’Hood of US Housing Prices",
+    "title": "Under the (Neighbor)Hood of the US Housing Market",
     "section": "Digging Deeper…",
     "text": "Digging Deeper…\n\nNominal vs. Real dollars\n\n\n\n\nCaption Text\n\n\nAs it turns out, when accounting for the effects of inflation, housing prices still increased over the window from $244,437 to $367,440, a difference of 50.32%, but the increase appears much more affected by cyclical trends (the 2008 housing crisis, to wit), and less sharply upwards than the nominal graph portrays. Still, housing has indeed become more valuable now than compared to 2000, even when accounting for how much a dollar can buy during each time period, and the difference is not marginal.\nBut even equipped with this new insight into home values increasing even accounting for inflation, there may be underlying differences in the distribution of housing prices per geographic area. I consequently study housing prices per Metropolitan Statistical Area (MSA) in the following graphs."
   },
   {
     "objectID": "pages/project/index.html#summary-statistics",
     "href": "pages/project/index.html#summary-statistics",
-    "title": "Under the ’Hood of US Housing Prices",
+    "title": "Under the (Neighbor)Hood of the US Housing Market",
     "section": "Summary Statistics",
     "text": "Summary Statistics\nData Coverage Note: I have housing prices since January of 2000, but only have rental prices since January of 2015 and home construction since January of 2018."
   },
   {
     "objectID": "pages/project/index.html#home-prices-distribution-2026",
     "href": "pages/project/index.html#home-prices-distribution-2026",
-    "title": "Under the ’Hood of US Housing Prices",
+    "title": "Under the (Neighbor)Hood of the US Housing Market",
     "section": "Home Prices Distribution, 2026",
-    "text": "Home Prices Distribution, 2026\nBut how do the distributions of home value prices look? I want to use a histogram to look at this, as it can clearly show a distribution of a variable of discrete values.\n\n\n\n\nCaption Text\n\n\nAt the MSA level, housing prices are very positively skewed, meaning most MSAs have a lower average housing price; although there are many MSAs with a much higher average housing price. [EXPLAIN MORE]\nThere may be some merit, however, to understanding how the distributions over time fluctuate. I therefore use violin plots for five-year along with the recommendation of Correll and Gleicher (2014) to show distributional data. The distributions are of means of each MSA area in a given year, so perhaps it does not perfectly reflect the intention of the plots for this paper (that is, to reflect repeated samples of the same population. In my graph, the samples are of different MSAs). Despite this, I believe they still can be used to understand how the distributions vary over time.\n\n\n\n\nCaption Text\n\n\n\n\n\nCaption Text\n\n\nThe violin plots reveal how the distributions of average housing prices among each MSA have evolved over time. The height, driven by outliers, has indeed grown, but the distribution now spans wider than before as well. These patterns signal that the stock of housing is escaping a band where it may be more affordable, as more areas have housing prices that are being, on average, higher.\n\n\n\n\nCaption Text\n\n\n\n The box plots corroborate the pattern of the violin plots. The expansion of the third quartile is especially interesting: within the past 6 years, it appears as if the houses between the 50th and 75th percentile are now more expensive than before. The increase in housing prices, then, perhaps is being driven by the upper houses leaving the lower-priced houses behind, implying some divergence is taking place."
+    "text": "Home Prices Distribution, 2026\nBut how do the distributions of home value prices look? I want to use a histogram to look at this, as it can clearly show a distribution of a variable of discrete values.\n\n\n\n\nCaption Text\n\n\nAt the MSA level, housing prices are very positively skewed, meaning most MSAs have a lower average housing price; although there are many MSAs with a much higher average housing price. [EXPLAIN MORE]\nThere may be some merit, however, to understanding how the distributions over time fluctuate. I therefore use violin plots for five-year along with the recommendation of Correll and Gleicher (2014) to show distributional data. The distributions are of means of each MSA area in a given year, so perhaps it does not perfectly reflect the intention of the plots for this paper (that is, to reflect repeated samples of the same population. In my graph, the samples are of different MSAs). Despite this, I believe they still can be used to understand how the distributions vary over time.\n\n\n\n\nCaption Text\n\n\nThe violin plots reveal how the distributions of average housing prices among each MSA have evolved over time. The height, driven by outliers, has indeed grown, but the distribution now spans wider than before as well. These patterns signal that the stock of housing is escaping a band where it may be more affordable, as more areas have housing prices that are being, on average, higher.\n\n The box plots corroborate the pattern of the violin plots. The expansion of the third quartile is especially interesting: within the past 6 years, it appears as if the houses between the 50th and 75th percentile are now more expensive than before. The increase in housing prices, then, perhaps is being driven by the upper houses leaving the lower-priced houses behind, implying some divergence is taking place."
   },
   {
     "objectID": "pages/project/index.html#metros-with-the-largest-change-over-time",
     "href": "pages/project/index.html#metros-with-the-largest-change-over-time",
-    "title": "Under the ’Hood of US Housing Prices",
+    "title": "Under the (Neighbor)Hood of the US Housing Market",
     "section": "Metros with the largest change over time",
-    "text": "Metros with the largest change over time\n ## Median Sale Price Over Time\n\n#| message: false\n#| warning: false\n#| include: false\n\np_sale_box &lt;- \n  msa_sale_annual |&gt;\n  ggplot(mapping = aes(x = factor(year), y = median_sale_price_real)) +\n  geom_boxplot(fill = \"paleturquoise\", outlier.color = \"firebrick\") +\n  stat_summary(aes(group = 1), fun = median, geom = \"line\",\n               color = \"royalblue\", linewidth = 0.5) +\n  scale_y_continuous(labels = scales::label_dollar()) +\n  labs(\n    title = \"Distribution of Median Sale Prices per MSA, 2008–2026\",\n    subtitle = \"Annual average per MSA, January 2026 dollars; line = median across MSAs\",\n    x = \"Year\",\n    y = \"Median Sale Price\",\n    caption = \"Source: Zillow\"\n  ) +\n  theme_pander() +\n  theme(axis.text.x = element_text(angle = 45, hjust = 1))\n\n\nRental Prices in the US\n[PLACEHOLDER]\nGraph about the correlation between housing construction and home prices (are there clear affects on the supply-side on housing prices? What about rental prices?) Look at the aggregate and then also at the state/MSA - Use a varying alpha from the correlation line, directly annotate the r on the graph\n\n\n\nCaption Text\n\n\nNote: I changed the alphas of the points to fade when further from the correlation, according to the findings of Strain et al.1\nThe correlation between housing prices and construction is 0.12, which is counter to what I would expect if supply-and-demand were to hold true (more construction leads to more supply which decreases price). There are some issues with this plot, namely that sampling is not independent (multiple MSAs show up in different years). Also, construction likely has some sort of lagged effect, perhaps into the next month or the next year. I want to create a plot or edit the data to reflect this lag (and also make independence valid) by looking at the change in housing prices (perhaps relative to the national trend?) following construction. I have to think about it more. Also how I can control for larger metros."
+    "text": "Metros with the largest change over time\n ## Median Sale Price Over Time\n\n\n\nCaption Text\n\n\n\nRental Prices in the US\n[PLACEHOLDER]\nGraph about the correlation between housing construction and home prices (are there clear affects on the supply-side on housing prices? What about rental prices?) Look at the aggregate and then also at the state/MSA - Use a varying alpha from the correlation line, directly annotate the r on the graph\n\n\n\nCaption Text\n\n\nNote: I changed the alphas of the points to fade when further from the correlation, according to the findings of Strain et al.1\nThe correlation between housing prices and construction is 0.12, which is counter to what I would expect if supply-and-demand were to hold true (more construction leads to more supply which decreases price). There are some issues with this plot, namely that sampling is not independent (multiple MSAs show up in different years). Also, construction likely has some sort of lagged effect, perhaps into the next month or the next year. I want to create a plot or edit the data to reflect this lag (and also make independence valid) by looking at the change in housing prices (perhaps relative to the national trend?) following construction. I have to think about it more. Also how I can control for larger metros."
   },
   {
     "objectID": "pages/project/index.html#new-construction-share",
     "href": "pages/project/index.html#new-construction-share",
-    "title": "Under the ’Hood of US Housing Prices",
+    "title": "Under the (Neighbor)Hood of the US Housing Market",
     "section": "New construction share",
     "text": "New construction share\n\n\n\nCaption Text"
   },
   {
     "objectID": "pages/project/index.html#buy-rent-disparity-index",
     "href": "pages/project/index.html#buy-rent-disparity-index",
-    "title": "Under the ’Hood of US Housing Prices",
+    "title": "Under the (Neighbor)Hood of the US Housing Market",
     "section": "Buy-Rent Disparity Index",
     "text": "Buy-Rent Disparity Index\nRental prices are obviously closely related to housing prices. However, it is perhaps the case that… Housing price / rental price disparity index: - Construct for each MSA a ratio of avg home price to rental price - Make a distribution graph of that (raincloud plot?) - Merge in population/income information, see if there is any relationship between this index and income per capita?\nI calculate the Buy-Rent Disparity Index by first… I normalize it to the US values by\n\n\n\nCaption Text\n\n\n\n\n\nCaption Text"
   },
   {
     "objectID": "pages/project/index.html#notes",
     "href": "pages/project/index.html#notes",
-    "title": "Under the ’Hood of US Housing Prices",
+    "title": "Under the (Neighbor)Hood of the US Housing Market",
     "section": "Notes",
     "text": "Notes\nMake caption text with source for each plot Change titles Violin Plot Viridis for comparing averages (color is better for that according to _____)"
   },
   {
     "objectID": "pages/project/index.html#references",
     "href": "pages/project/index.html#references",
-    "title": "Under the ’Hood of US Housing Prices",
+    "title": "Under the (Neighbor)Hood of the US Housing Market",
     "section": "References",
     "text": "References"
   },
   {
     "objectID": "pages/project/index.html#footnotes",
     "href": "pages/project/index.html#footnotes",
-    "title": "Under the ’Hood of US Housing Prices",
+    "title": "Under the (Neighbor)Hood of the US Housing Market",
     "section": "Footnotes",
     "text": "Footnotes\n\n\nStrain et al. reference here↩︎"
   }

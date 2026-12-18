@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Under the ’Hood of US Housing Prices</title>
+<title>Under the (Neighbor)Hood of the US Housing Market</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -22,41 +22,6 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
-}
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -139,38 +104,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>  
   <li class="nav-item">
     <a class="nav-link active" href="../../pages/project/index.html" aria-current="page"> 
-<span class="menu-text">The Great Divergence in Housing Princes (tentative)</span></a>
+<span class="menu-text">Under the (Neighbor)Hood of the US Housing Market</span></a>
   </li>  
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-project-title-wdd" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Project Title w/DD</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-project-title-wdd">    
-        <li>
-    <a class="dropdown-item" href="../../pages/project/page01.html">
- <span class="dropdown-text">This is the pages/project/page01.qmd title</span></a>
-  </li>  
-    </ul>
-  </li>
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
-    <a class="nav-link" href="https://mygithub.com/"> <i class="bi bi-github" role="img">
+    <a class="nav-link" href="https://github.com/leofurr"> <i class="bi bi-github" role="img">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
   <li class="nav-item compact">
-    <a class="nav-link" href="https://www.linkedin.com/school/claremont-mckenna-college/posts/?feedView=all"> <i class="bi bi-linkedin" role="img">
-</i> 
-<span class="menu-text"></span></a>
-  </li>  
-  <li class="nav-item compact">
-    <a class="nav-link" href="https://x.com/CMCnews"> <i class="bi bi-twitter-x" role="img">
-</i> 
-<span class="menu-text"></span></a>
-  </li>  
-  <li class="nav-item compact">
-    <a class="nav-link" href="https://bsky.app/profile/cmc.edu"> <i class="bi bi-bluesky" role="img">
+    <a class="nav-link" href="https://www.linkedin.com/in/leo-furr/"> <i class="bi bi-linkedin" role="img">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -191,7 +135,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Under the ’Hood of US Housing Prices</h1>
+<h1 class="title">Under the (Neighbor)Hood of the US Housing Market</h1>
 </div>
 
 
@@ -229,10 +173,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="data" class="level2">
 <h2 class="anchored" data-anchor-id="data">Data:</h2>
-<p>All my housing data is from https://www.zillow.com/research/data/. Home values are taken from the Zillow Home Value Index prices at the US level, which includes data at both the national level and at MSA granularity. The values are housing prices for all homes (including both single-family residences and co-ops), smoothed and seasonally adjusted. The value represents the typical home value in the 35th to 65th percentile.</p>
+<p>All my housing data is from <a href="https://www.zillow.com/research/data/">Zillow</a>. Home values are taken from the Zillow Home Value Index prices at the US level, which includes data at both the national level and at MSA granularity. The values are housing prices for all homes (including both single-family residences and co-ops), smoothed and seasonally adjusted. The value represents the typical home value in the 35th to 65th percentile.</p>
 <p>I obtain rental data from Zillow’s Zillow Observed Rent Index (ZORI). ZORI measures the typical rent price in an area, but it is weighted for the entire stock of housing so it is not dependent on what happens to be on the market during the tabulation. As with the housing prices data, it is smoothed and recorded for both single-family homes and for condos.</p>
-<p>The data on new construction sales records the number of unique new construction homes that were sold. This measure, however, is not smoothed.</p>
-<p>I obtain data for the number of sales and the median sale price from Zillow ___.</p>
+<p>The data on new construction sales records the number of unique new construction homes that were sold. This measure, however, is not smoothed, so it is affected by the seasonality of the housing market (namely, natural rises in sales, construction, and rents in the warmer months).</p>
+<p>I obtain data for the number of sales and the median sale price from Zillow’s .</p>
 <p>For all data that uses prices, I convert the prices from nominal to real dollars using the FRED CPI data (https://fred.stlouisfed.org/series/CPIAUCSL). They are set to October 2026.</p>
 </section>
 <section id="aggregate-analysis" class="level2">
@@ -281,51 +225,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- SAVE PLOT AS PNG -->
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="../..\pages/project/figs/prices_violin.png" class="img-fluid figure-img" style="width:80.0%" alt="This is alt-text for describing the plot for screen readers ..."></p>
-<figcaption>Caption Text</figcaption>
-</figure>
-</div>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
 <p><img src="../..\pages/project/figs/prices_violin_period.png" class="img-fluid figure-img" style="width:80.0%" alt="This is alt-text for describing the plot for screen readers ..."></p>
 <figcaption>Caption Text</figcaption>
 </figure>
 </div>
 <p>The violin plots reveal how the distributions of average housing prices among each MSA have evolved over time. The height, driven by outliers, has indeed grown, but the distribution now spans wider than before as well. These patterns signal that the stock of housing is escaping a band where it may be more affordable, as more areas have housing prices that are being, on average, higher.</p>
 <!-- SAVE PLOT AS PNG -->
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="../..\pages/project/figs/p_box_snap.png" class="img-fluid figure-img" style="width:80.0%" alt="This is alt-text for describing the plot for screen readers ..."></p>
-<figcaption>Caption Text</figcaption>
-</figure>
-</div>
-<!-- SAVE PLOT AS PNG -->
 <p><img src="../..\pages/project/figs/p_box_period.png" class="img-fluid" style="width:80.0%" alt="This is alt-text for describing the plot for screen readers ..."> The box plots corroborate the pattern of the violin plots. The expansion of the third quartile is especially interesting: within the past 6 years, it appears as if the houses between the 50th and 75th percentile are now more expensive than before. The increase in housing prices, then, perhaps is being driven by the upper houses leaving the lower-priced houses behind, implying some divergence is taking place.</p>
 </section>
 <section id="metros-with-the-largest-change-over-time" class="level2">
 <h2 class="anchored" data-anchor-id="metros-with-the-largest-change-over-time">Metros with the largest change over time</h2>
 <p><img src="../..\pages/project/figs/prices_dumbbell.png" class="img-fluid" style="width:80.0%" alt="This is alt-text for describing the plot for screen readers ..."> ## Median Sale Price Over Time</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">#| message: false</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| warning: false</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>p_sale_box <span class="ot">&lt;-</span> </span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  msa_sale_annual <span class="sc">|&gt;</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="at">mapping =</span> <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">factor</span>(year), <span class="at">y =</span> median_sale_price_real)) <span class="sc">+</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">fill =</span> <span class="st">"paleturquoise"</span>, <span class="at">outlier.color =</span> <span class="st">"firebrick"</span>) <span class="sc">+</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_summary</span>(<span class="fu">aes</span>(<span class="at">group =</span> <span class="dv">1</span>), <span class="at">fun =</span> median, <span class="at">geom =</span> <span class="st">"line"</span>,</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>               <span class="at">color =</span> <span class="st">"royalblue"</span>, <span class="at">linewidth =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_dollar</span>()) <span class="sc">+</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Distribution of Median Sale Prices per MSA, 2008–2026"</span>,</span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Annual average per MSA, January 2026 dollars; line = median across MSAs"</span>,</span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Year"</span>,</span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Median Sale Price"</span>,</span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Source: Zillow"</span></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_pander</span>() <span class="sc">+</span></span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">hjust =</span> <span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../..\pages/project/figs/sale_price_box_time.png" class="img-fluid figure-img" style="width:80.0%" alt="This is alt-text for describing the plot for screen readers ..."></p>
+<figcaption>Caption Text</figcaption>
+</figure>
 </div>
 <section id="rental-prices-in-the-us" class="level3">
 <h3 class="anchored" data-anchor-id="rental-prices-in-the-us">Rental Prices in the US</h3>
@@ -371,10 +286,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="notes">Notes</h2>
 <p>Make caption text with source for each plot Change titles Violin Plot Viridis for comparing averages (color is better for that according to _____)</p>
 </section>
+<section id="conclusion-discussion" class="level1">
+<h1>Conclusion &amp; Discussion</h1>
+<p>The goal of this project was to excavate hidden patterns in US housing prices that aggregate statistics elide. Taking data at the aggregate at face value, calculating the increase in housing prices yields an increase of <strong>198.6%</strong> from 2000 to 2026. If one were to report this number in a news report, for instance, it would not be an incorrect calculation.</p>
+<p>But, as I hope I have shown, its evaluative power is limited for several reasons, which I try to resolve.</p>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
 
 
+</section>
 </section>
 
 

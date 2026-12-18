@@ -1,5 +1,5 @@
 ---
-title: "Under the 'Hood of US Housing Prices"
+title: "Under the (Neighbor)Hood of the US Housing Market"
 ---
 
 ```{r, loading-libraries-and-functions}
@@ -80,13 +80,13 @@ I am confident that if we have a more nuanced understanding of housing prices in
 
 ## Data:
 
-All my housing data is from https://www.zillow.com/research/data/. Home values are taken from the Zillow Home Value Index prices at the US level, which includes data at both the national level and at MSA granularity. The values are housing prices for all homes (including both single-family residences and co-ops), smoothed and seasonally adjusted. The value represents the typical home value in the 35th to 65th percentile. 
+All my housing data is from [Zillow](https://www.zillow.com/research/data/). Home values are taken from the Zillow Home Value Index prices at the US level, which includes data at both the national level and at MSA granularity. The values are housing prices for all homes (including both single-family residences and co-ops), smoothed and seasonally adjusted. The value represents the typical home value in the 35th to 65th percentile. 
 
 I obtain rental data from Zillow's Zillow Observed Rent Index (ZORI). ZORI measures the typical rent price in an area, but it is weighted for the entire stock of housing so it is not dependent on what happens to be on the market during the tabulation. As with the housing prices data, it is smoothed and recorded for both single-family homes and for condos.  
 
-The data on new construction sales records the number of unique new construction homes that were sold. This measure, however, is not smoothed.
+The data on new construction sales records the number of unique new construction homes that were sold. This measure, however, is not smoothed, so it is affected by the seasonality of the housing market (namely, natural rises in sales, construction, and rents in the warmer months).
 
-I obtain data for the number of sales and the median sale price from Zillow ___.
+I obtain data for the number of sales and the median sale price from Zillow's .
 
 For all data that uses prices, I convert the prices from nominal to real dollars using the FRED CPI data (https://fred.stlouisfed.org/series/CPIAUCSL). They are set to October 2026. 
 
@@ -225,7 +225,7 @@ p_hist <-
   zillow_cleaned_msa |>
   filter(year == 2026) |> 
   ggplot(mapping = aes(x = price_real)) +
-  geom_histogram(color = "cornflowerblue") + 
+  geom_histogram(fill = "cornflowerblue") + 
   labs(
     title = "Distribution of Avg Housing Prices per MSA, 2026, is Positively Skewed",
     x = "Price",
@@ -283,23 +283,6 @@ msa_period <- msa_annual |>
 #| warning: false
 #| include: false
 
-# 5-year snapshots
-p_violin <- 
-  msa_annual |>
-  filter(year %in% seq(2000, 2025, by = 5)) |>
-  ggplot(mapping = aes(x = factor(year), y = price_real)) +
-  geom_violin(fill = "cornflowerblue") +
-  stat_summary(fun = mean, geom = "point", size = 2) +
-  scale_y_continuous(labels = scales::label_dollar()) +
-  labs(
-    title = "Distribution of Avg Housing Prices per MSA, 2000–2025",
-    subtitle = "Annual average per MSA, January 2026 dollars; dot = mean",
-    x = "Year",
-    y = "Price",
-    caption = "Source: Zillow"
-  ) + 
-  theme_pander()
-
 # 5-year averages
 p_violin_period <- 
   msa_period |>
@@ -325,57 +308,15 @@ p_violin_period <-
 #| include: false
 
 save_plot_as_png(
-  plot = p_violin,
-  file_name = "prices_violin.png"
-)
-
-save_plot_as_png(
   plot = p_violin_period,
   file_name = "prices_violin_period.png"
 )
 ```
 
-![Caption Text](/pages/project/figs/prices_violin.png){width=80% fig-alt="This is alt-text for describing the plot for screen readers ..."}
 
 ![Caption Text](/pages/project/figs/prices_violin_period.png){width=80% fig-alt="This is alt-text for describing the plot for screen readers ..."}
 
 The violin plots reveal how the distributions of average housing prices among each MSA have evolved over time. The height, driven by outliers, has indeed grown, but the distribution now spans wider than before as well. These patterns signal that the stock of housing is escaping a band where it may be more affordable, as more areas have housing prices that are being, on average, higher.
-
-```{r, box-snap}
-#| message: false
-#| warning: false
-#| include: false
-
-p_box_snapshot <- 
-  msa_annual |>
-  filter(year %in% seq(2000, 2025, by = 5)) |>
-  ggplot(mapping = aes(x = factor(year), y = price_real)) +
-  geom_boxplot() +
-  scale_y_continuous(labels = scales::label_dollar()) +
-  labs(
-    title = "Distribution of Avg Housing Prices per MSA, 2000–2025",
-    subtitle = "Annual average per MSA, January 2026 dollars",
-    x = "Year",
-    y = "Price"
-  ) + 
-  theme_pander()
-
-```
-
-<!-- SAVE PLOT AS PNG -->
-
-```{r, saveplot-box-snap}
-#| message: false
-#| warning: false
-#| include: false
-
-save_plot_as_png(
-  plot = p_box_snapshot,
-  file_name = "p_box_snap.png"
-)
-```
-
-![Caption Text](/pages/project/figs/p_box_snap.png){width=80% fig-alt="This is alt-text for describing the plot for screen readers ..."}
 
 ```{r, box-avgs}
 #| message: false
@@ -498,7 +439,6 @@ msa_sale_annual <- zillow_cleaned_msa |>
 ```
 
 ```{r, med-sale-plot}
-
 #| message: false
 #| warning: false
 #| include: false
@@ -506,9 +446,9 @@ msa_sale_annual <- zillow_cleaned_msa |>
 p_sale_box <- 
   msa_sale_annual |>
   ggplot(mapping = aes(x = factor(year), y = median_sale_price_real)) +
-  geom_boxplot(fill = "paleturquoise", outlier.color = "firebrick") +
+  geom_boxplot(fill = "cornflowerblue", outlier.color = "firebrick") +
   stat_summary(aes(group = 1), fun = median, geom = "line",
-               color = "royalblue", linewidth = 0.5) +
+               color = "royalblue", linewidth = 0.1) +
   scale_y_continuous(labels = scales::label_dollar()) +
   labs(
     title = "Distribution of Median Sale Prices per MSA, 2008–2026",
@@ -529,6 +469,9 @@ p_sale_box <-
 
 save_plot_as_png(plot = p_sale_box, file_name = "sale_price_box_time.png")
 ```
+
+![Caption Text](/pages/project/figs/sale_price_box_time.png){width=80% fig-alt="This is alt-text for describing the plot for screen readers ..."}
+
 ### Rental Prices in the US
 
 [PLACEHOLDER]
@@ -597,7 +540,6 @@ save_plot_as_png(
   file_name = "const_prices_corr.png"
 )
 ```
-
 
 ![Caption Text](/pages/project/figs/const_prices_corr.png){width=80% fig-alt="This is alt-text for describing the plot for screen readers ..."}
 
@@ -792,6 +734,12 @@ Change titles
 Violin Plot
 Viridis for comparing averages (color is better for that according to _____)
 
+
+# Conclusion & Discussion
+
+The goal of this project was to excavate hidden patterns in US housing prices that aggregate statistics elide. Taking data at the aggregate at face value, calculating the increase in housing prices yields an increase of **`r p_diff`%** from 2000 to 2026. If one were to report this number in a news report, for instance, it would not be an incorrect calculation. 
+
+But, as I hope I have shown, its evaluative power is limited for several reasons, which I try to resolve.
 
 ## References
 
