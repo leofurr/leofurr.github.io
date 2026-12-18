@@ -359,6 +359,7 @@ save_plot_as_png(
 ```
 
 ![Source: Zillow](/pages/project/figs/p_box_period.png){width=80% fig-alt="This is alt-text for describing the plot for screen readers ..."}
+
 Box plots of the same windows corroborate the pattern of the violin plots. Each plot shows the ranges of the distribution's quartiles: the first and fourth are fenced in by the whiskers, while the second and third lay within the box. The expansion of the third quartile is especially interesting: within the past 6 years, it appears as if the houses between the 50th and 75th percentile are now more expensive than before. The increase in housing prices, then, perhaps is being driven by the upper-scale houses leaving the lower-priced houses behind, implying some divergence is taking place. 
 
 ## Metros With the Greatest Change in Price Over Time
@@ -473,6 +474,7 @@ save_plot_as_png(plot = p_sale_box, file_name = "sale_price_box_time.png")
 ```
 
 ![Source: Zillow](/pages/project/figs/sale_price_box_time.png){width=80% fig-alt="This is alt-text for describing the plot for screen readers ..."}
+
 To examine how the distribution of *median* sale price has changed over time, I use box plots to examine each year. This measure differs from the average housing value in two ways: one, it is a median, but it is also capturing the price of sales and not the values of homes that are off the market. The outliers that fall outside 1.5x the IQR are indicated by the red dots, and over the years in the window, they began to diverge from the box plot, signaling that the MSAs with the highest median home price did not become less expensive over time; or in other words, they pulled ahead. The median, the line in the center of the box plot, also increased. Comparing this to the trends outlined for the average price confirms that the increase in the average was not purely due to increases in the most expensive homes, as that would not drive up a median. 
 
 ## New Construction Share

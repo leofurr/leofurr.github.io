@@ -223,7 +223,13 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <p>The violin plots reveal how the distributions of average housing prices among each MSA have evolved over time. Each violin represents the distribution for a 5-year average. The width of each is determined by how much of the distribution is around that y-axis value. The plots show that most recently, the height, driven by outliers, has indeed grown, but the distribution now spans wider toward the bottom than before as well. These patterns signal that the stock of housing is escaping a band where it may be more affordable, as more areas have housing prices that are being, on average, higher.</p>
 <!-- SAVE PLOT AS PNG -->
-<p><img src="../..\pages/project/figs/p_box_period.png" class="img-fluid" style="width:80.0%" alt="This is alt-text for describing the plot for screen readers ..."> Box plots of the same windows corroborate the pattern of the violin plots. Each plot shows the ranges of the distribution’s quartiles: the first and fourth are fenced in by the whiskers, while the second and third lay within the box. The expansion of the third quartile is especially interesting: within the past 6 years, it appears as if the houses between the 50th and 75th percentile are now more expensive than before. The increase in housing prices, then, perhaps is being driven by the upper-scale houses leaving the lower-priced houses behind, implying some divergence is taking place.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../..\pages/project/figs/p_box_period.png" class="img-fluid figure-img" style="width:80.0%" alt="This is alt-text for describing the plot for screen readers ..."></p>
+<figcaption>Source: Zillow</figcaption>
+</figure>
+</div>
+<p>Box plots of the same windows corroborate the pattern of the violin plots. Each plot shows the ranges of the distribution’s quartiles: the first and fourth are fenced in by the whiskers, while the second and third lay within the box. The expansion of the third quartile is especially interesting: within the past 6 years, it appears as if the houses between the 50th and 75th percentile are now more expensive than before. The increase in housing prices, then, perhaps is being driven by the upper-scale houses leaving the lower-priced houses behind, implying some divergence is taking place.</p>
 </section>
 </section>
 <section id="metros-with-the-greatest-change-in-price-over-time" class="level2">
@@ -238,7 +244,13 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="median-sale-price-over-time" class="level2">
 <h2 class="anchored" data-anchor-id="median-sale-price-over-time">Median Sale Price Over Time</h2>
-<p><img src="../..\pages/project/figs/sale_price_box_time.png" class="img-fluid" style="width:80.0%" alt="This is alt-text for describing the plot for screen readers ..."> To examine how the distribution of <em>median</em> sale price has changed over time, I use box plots to examine each year. This measure differs from the average housing value in two ways: one, it is a median, but it is also capturing the price of sales and not the values of homes that are off the market. The outliers that fall outside 1.5x the IQR are indicated by the red dots, and over the years in the window, they began to diverge from the box plot, signaling that the MSAs with the highest median home price did not become less expensive over time; or in other words, they pulled ahead. The median, the line in the center of the box plot, also increased. Comparing this to the trends outlined for the average price confirms that the increase in the average was not purely due to increases in the most expensive homes, as that would not drive up a median.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../..\pages/project/figs/sale_price_box_time.png" class="img-fluid figure-img" style="width:80.0%" alt="This is alt-text for describing the plot for screen readers ..."></p>
+<figcaption>Source: Zillow</figcaption>
+</figure>
+</div>
+<p>To examine how the distribution of <em>median</em> sale price has changed over time, I use box plots to examine each year. This measure differs from the average housing value in two ways: one, it is a median, but it is also capturing the price of sales and not the values of homes that are off the market. The outliers that fall outside 1.5x the IQR are indicated by the red dots, and over the years in the window, they began to diverge from the box plot, signaling that the MSAs with the highest median home price did not become less expensive over time; or in other words, they pulled ahead. The median, the line in the center of the box plot, also increased. Comparing this to the trends outlined for the average price confirms that the increase in the average was not purely due to increases in the most expensive homes, as that would not drive up a median.</p>
 </section>
 <section id="new-construction-share" class="level2">
 <h2 class="anchored" data-anchor-id="new-construction-share">New Construction Share</h2>
