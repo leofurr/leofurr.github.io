@@ -59,9 +59,9 @@ The housing market’s daunting barrier to entry contributes heavily to the gene
 
 As such, when the promise of a house slips away, so too does any hope in financial security---let alone upward mobility. Housing is by and large a permanent fixture of people’s budgets. In other words, shelter, whether it be through owning a home or renting, is not viewed as discretionary. So when housing becomes more expensive, it crowds out the room in the rest of people’s budgets for other more discretionary items. This makes it especially disquieting for people when housing prices increase. 
 
-But although this has made it a cross-cutting national---and even global---pressure point for those who do not own homes, if housing prices have increased, it does not a blanket affliction. When housing prices increase dramatically, people who own homes gain wealth, while people who do not now must spend more to break into the market. Housing prices may therefore be a window into not wealth evaporation, per se, but rather wealth inequality. 
+But although this has made it a cross-cutting national---and even global---pressure point for those who do not own homes, if housing prices have increased, it is not a blanket affliction. When housing prices increase dramatically, people who own homes gain wealth, while people who do not now must spend more to break into the market. Housing prices may therefore be a window into not wealth evaporation, per se, but rather wealth inequality. 
 
-Yet does that mean that housing prices in the United States have fluctuated evenly? That is, are there regions where housing prices have exacerbated far worse than the rest of the country? And on the other side of that coin, are there areas where housing prices have relatively stagnated, or even become cheaper? Renting may be an influencing factor as well, as if home prices increase more then rents do, then people may be locked into renting while home ownership becomes less attainable. If we can understand the regions Where housing prices have most dramatically increased, we may understand too where wealth inequality has most intensified. Perhaps, then, we can understand what region-level characteristics are correlated with wealth inequality and this knowledge to better scrutinize local policy to ensure it aligns with the American Dream.
+Yet does that mean that housing prices in the United States have fluctuated evenly? That is, are there regions where housing prices have exacerbated far worse than the rest of the country? And on the other side of that coin, are there areas where housing prices have relatively stagnated, or even become cheaper? Renting may be an influencing factor as well, as if home prices increase more then rents do, then people may be locked into renting while home ownership becomes less attainable. If we can understand the regions where housing prices have most dramatically increased, we may understand too where wealth inequality has most intensified. Perhaps, then, we can understand what region-level characteristics are correlated with wealth inequality and this knowledge to better scrutinize local policy to ensure it aligns with the American Dream.
 
 I have two guiding questions as I begin to gauge the evolution of housing prices in the United States: 
 
@@ -71,7 +71,7 @@ I have two guiding questions as I begin to gauge the evolution of housing prices
 
 I consequently use data from Zillow to dissect and disaggregate trends in housing in the United States over time in three steps. I first proceed by controlling for the effect of inflation on the increase in housing prices. I then zoom in at the Metropolitan Statistical Area level, and visualize how the distribution of housing prices across the US has evolved over time, as well as parse how new construction of homes fits into home price growth in regions. Finally, I compute an index to compare housing prices to rental prices in a region as a proxy for the difficulty to break into the housing market as a renter, and I display graphs to compare this index across regions.
 
-I am confident that if we have a more nuanced understanding of housing prices in the United States, we will be better equipped to understand inequality and, in turn, the political headwinds of our time.  
+I am confident that if we have a more nuanced understanding of housing prices in the United States, we will be better equipped to understand inequality and, in turn, the political headwinds of our time.
 
 ## Data:
 
@@ -83,9 +83,9 @@ The data on new construction sales records the number of unique new construction
 
 I obtain data for the number of sales and the median sale price from Zillow's Salescount Nowcast.
 
-For all data that uses prices, I convert the prices from nominal to real dollars using the [FRED CPI data](https://fred.stlouisfed.org/series/CPIAUCSL). They are set to October 2026. 
+For all data that uses prices, I convert the prices from nominal to real dollars using the [FRED CPI data](https://fred.stlouisfed.org/series/CPIAUCSL). They are set to October 2026 dollars. 
 
-## AGGREGATE ANALYSIS
+## Aggregate Analysis
 
 ```{r, plot-agg-graph}
 #| echo: false
@@ -200,11 +200,11 @@ p_diff_real <- (end_real / start_real - 1) * 100
 
 The line graph above is the same as the first graph, except for dollars being calculated in terms of real values instead of nominal. As it turns out, when accounting for the effects of inflation, housing prices still increased over the window from `r scales::dollar(start_real)` to `r scales::dollar(end_real)`, a difference of **`r p_diff_real`%**, but the increase appears much more affected by cyclical trends (the 2008 housing crisis, to wit), and less sharply upwards than the nominal graph portrays. Still, housing has indeed become more valuable now than compared to 2000, even when accounting for how much a dollar can buy during each time period, and the difference is not marginal.
 
-But even equipped with this new insight into home values increasing even accounting for inflation, there may be underlying differences in the distribution of housing prices per geographic area. I consequently study housing prices per Metropolitan Statistical Area (MSA) in the following graphs.
+But although we are equipped with this new insight into home values increasing even when accounting for inflation, there may be underlying differences in the distribution of housing prices per geographic area. I consequently study housing prices per Metropolitan Statistical Area (MSA) in the following graphs.
 
 ### Home Prices Distribution, 2026
 
-But how do the distributions of home value prices look? I want to use a histogram to look at this, as it can clearly show a distribution of a variable of discrete values. 
+How do the distributions of home value prices look now? I want to use a histogram to examine this, as it can clearly show a distribution of a variable of discrete values. 
 
 ```{r, hist}
 #| message: false
@@ -251,9 +251,9 @@ save_plot_as_png(
 
 ![Source: Zillow](/pages/project/figs/prices_histogram.png){width=80% fig-alt="This is alt-text for describing the plot for screen readers ..."}
 
-Each bin in the histogram represents a window \$50k, and if an MSA's average housing price falls within said window, it adds to that bin's count. At the MSA level, housing prices are very positively skewed, meaning most MSAs have a lower average housing price; although there are many MSAs with a much higher average housing price. Most MSAs fall somewhere between \$150K and \$300K, and the vast majority are within \$100k to \$400k. 
+Each bin in the histogram represents a window of \$50k, and if an MSA's average housing price falls within said window, it adds to that bin's count. At the MSA level, housing prices are very positively skewed, meaning most MSAs have a lower average housing price; although there are many MSAs with a much higher average housing price. Most MSAs fall somewhere between \$150K and \$300K, and the vast majority are within \$100k to \$400k. 
 
-There may be some merit, however, to understanding how the distributions over time fluctuate, and not just the distribution in 2026. I therefore use violin plots for five-year along with the recommendation of Correll and Gleicher (2014) to show distributional data.[^2] The distributions are of means of each MSA area in a given year, so perhaps it does not perfectly reflect the intention of the plots for this paper (that is, to reflect repeated samples of the same population. In my graph, the samples are of different MSAs). Despite this, I believe they still can be used to understand how the distributions vary over time. 
+There may be more merit, though, to understanding how the distributions over time fluctuate, and not just the distribution in 2026. I therefore use violin plots for five-year according with the recommendation of Correll and Gleicher (2014) to show distributional data.[^2] The distributions are of means of each MSA area in a given year, so perhaps it does not perfectly reflect the intention of the plots for this paper (that is, to reflect repeated samples of the same population. In my graph, the samples are of different MSAs). Despite this, I believe they still can be used to understand how the distributions vary over time. 
 
 ```{r, violin-prep}
 #| message: false
@@ -315,7 +315,7 @@ save_plot_as_png(
 
 ![Source: Zillow](/pages/project/figs/prices_violin_period.png){width=80% fig-alt="This is alt-text for describing the plot for screen readers ..."}
 
-The violin plots reveal how the distributions of average housing prices among each MSA have evolved over time. Each violin represents the distribution for a 5-year average. The width of each is determined by how much of the distribtion is around that y-axis value. The plots show that most recently, the height, driven by outliers, has indeed grown, but the distribution now spans wider toward the bottom than before as well. These patterns signal that the stock of housing is escaping a band where it may be more affordable, as more areas have housing prices that are being, on average, higher.
+The violin plots reveal how the distributions of average housing prices among each MSA have evolved over time. Each violin represents the distribution for a 5-year average. The width of each is determined by how much of the distribution is around that y-axis value. The plots show that most recently, the height, driven by outliers, has indeed grown, but the distribution now spans wider toward the bottom than before as well. These patterns signal that the stock of housing is escaping a band where it may be more affordable, as more areas have housing prices that are being, on average, higher.
 
 ```{r, box-avgs}
 #| message: false
@@ -359,7 +359,7 @@ save_plot_as_png(
 ```
 
 ![Source: Zillow](/pages/project/figs/p_box_period.png){width=80% fig-alt="This is alt-text for describing the plot for screen readers ..."}
-Box plots of the same windows corroborate the pattern of the violin plots. Each plot shows the different quartiles: the first and fourth are fenced in by the whiskers, while the second and third lay within the box. The expansion of the third quartile is especially interesting: within the past 6 years, it appears as if the houses between the 50th and 75th percentile are now more expensive than before. The increase in housing prices, then, perhaps is being driven by the upper houses leaving the lower-priced houses behind, implying some divergence is taking place. 
+Box plots of the same windows corroborate the pattern of the violin plots. Each plot shows the ranges of the distribution's quartiles: the first and fourth are fenced in by the whiskers, while the second and third lay within the box. The expansion of the third quartile is especially interesting: within the past 6 years, it appears as if the houses between the 50th and 75th percentile are now more expensive than before. The increase in housing prices, then, perhaps is being driven by the upper-scale houses leaving the lower-priced houses behind, implying some divergence is taking place. 
 
 ## Metros With the Greatest Change in Price Over Time
 
@@ -367,6 +367,7 @@ Box plots of the same windows corroborate the pattern of the violin plots. Each 
 #| message: false
 #| warning: false
 #| include: false
+#| fig-height: 10
 
 # annual average real price per MSA in 2000 and 2026, then the % change
 msa_change <- zillow_cleaned_msa |>
@@ -397,14 +398,15 @@ p_dumbbell <-
   scale_x_continuous(labels = scales::label_dollar(),
                      expand = expansion(mult = c(0.05, 0.12))) +
   labs(
-    title = "MSAs with the Largest Percent Increase in Real Home Values",
-    subtitle = "2000 to 2026, October 2026 dollars; labels show % change",
+    title = "MSAs with the Largest % Increase in Home Values",
+    subtitle = "2000 to 2026, October 2026 dollars",
     x = "Average Home Value",
     y = NULL,
     caption = ""
   ) +
-  theme_minimal() +
-  theme(legend.position = "top")
+  theme_pander() +
+  theme(legend.position = "top") +
+  theme(axis.text.y = element_text(size = 8))
 
 ```
 
@@ -419,7 +421,7 @@ save_plot_as_png(plot = p_dumbbell, file_name = "prices_dumbbell.png")
 
 ![Source: Zillow](/pages/project/figs/prices_dumbbell.png){width=80% fig-alt="This is alt-text for describing the plot for screen readers ..."}
 
-I wanted to better understand *which* metros changed the most over time. I used a dumbbell plot and plotted the 25 MSAs with the most percentage change in average housing prices from 2000 to 2025, to understand whether there was an immediately identifiable common identifier among the areas (such as all of them belonging to the same state). Although many include less pricey MSAs having average home prices around double what they were worth 10 year prior, others include more expensive areas such as Vineyard Haven, MA, and San Jose, CA (more on this one later). No clear pattern, then, can be drawn among the MSAs that grew the most. 
+I wanted to better understand *which* metros changed the most over time. I used a dumbbell plot and plotted the 25 MSAs with the most percentage change in average housing values from 2000 to 2025, to understand whether there was an immediately identifiable common identifier among the areas (such as all of them belonging to the same state). Although many include less pricey MSAs having average home values around double what they were worth 10 year prior, others include more expensive areas such as Vineyard Haven, MA, and San Jose, CA (more on this one later). No clear and immediately identifiable pattern, then, can be drawn among the MSAs that grew the most in home values.
 
 ## Median Sale Price Over Time
 
@@ -471,7 +473,7 @@ save_plot_as_png(plot = p_sale_box, file_name = "sale_price_box_time.png")
 ```
 
 ![Source: Zillow](/pages/project/figs/sale_price_box_time.png){width=80% fig-alt="This is alt-text for describing the plot for screen readers ..."}
-To examine how the distribution of *median* sale price has changed over time, I use box plots to examine each year. This measure differs from the average housing value in two ways: one, it is a median, but it is also capturing the price of sales and not the values of homes that are off the market. The outliers that fall outside 1.5x the IQR increased in price over the years, signaling that the MSAs with the highest median home price did not become less expensive over time; or in other words, they pulled ahead. The median, the line in the center of the box plot, also increased. Comparing this to the trends outlined for the average price shows that the increase in the average was not purely due to increases in the most expensive homes, as that would not drive up a median. 
+To examine how the distribution of *median* sale price has changed over time, I use box plots to examine each year. This measure differs from the average housing value in two ways: one, it is a median, but it is also capturing the price of sales and not the values of homes that are off the market. The outliers that fall outside 1.5x the IQR are indicated by the red dots, and over the years in the window, they began to diverge from the box plot, signaling that the MSAs with the highest median home price did not become less expensive over time; or in other words, they pulled ahead. The median, the line in the center of the box plot, also increased. Comparing this to the trends outlined for the average price confirms that the increase in the average was not purely due to increases in the most expensive homes, as that would not drive up a median. 
 
 ## New Construction Share
 
@@ -594,6 +596,7 @@ msa_ratio <- zillow_cleaned_msa |>
 #| message: false
 #| warning: false
 #| include: false
+#| fig-height: 9
 
 bri_yr <- 2025
 
@@ -614,7 +617,8 @@ p_bri_ranked <-
     y = NULL,
     caption = ""
   ) +
-  theme_pander()
+  theme_pander() +
+  theme(axis.text.y = element_text(size = 7))
 
 ```
 
@@ -670,7 +674,7 @@ Comparing the regions with the highest and lowest buy-rent disparity in 2025 rev
 
 ![Source: Zillow](/pages/project/figs/bri_raincloud.png){width=80% fig-alt="This is alt-text for describing the plot for screen readers ..."}
 
-The figure above plots the distribution of the buy-rent ratio, which is the same as the buy-rent disparity index except without the comparison to the national total. The median---shown in the boxplot---appears to shift rightwards over the two periods, representing an increase in home prices relative to rent prices within the same areas. The dots below each cloud and boxplot are where the individual estimates are. It should be noted that more metros are recorded in 2025 relative to 2020 and 2015, which is why there are more "raindrops" in 2025 compared to the other two periods. 
+The raincloud figures above plot the distributions of the buy-rent ratio, which is the same as the buy-rent disparity index except without the comparison to the national total, across three snapshots of time. The distribution in 2025, the most recent snapshot, is more diffuse than the other two, implying that the buy-rent ratio takes on a wider range of values compared to previously. The median---shown in the boxplot---appears to shift rightwards over the two periods, representing an increase in home prices relative to rent prices within the same areas. The dots below each cloud and boxplot are where the individual estimates are. It should be noted that more metros are recorded in 2025 relative to 2020 and 2015, which is why there are more "raindrops" in 2025 compared to the other two periods. 
 
 ```{r, rentpriceco}
 #| message: false
@@ -741,7 +745,8 @@ save_plot_as_png(
 ```
 
 ![Source: Zillow](/pages/project/figs/price_rent_growth.png){width=80% fig-alt="This is alt-text for describing the plot for screen readers ..."}
-This scatterplot displays real rent growth compared to real rent growth from 2015 to 2025. I filled in each dot depending on its price to rent ratio in 2015. The color scheme is viridis, aligned with the findings with Liu and Heer (2018) on filling in values with color that changes consistently in both luminosity and hue.[^4] The plot reveals that in most MSAs, real home price growth outran real rent price growth, illuminating that rent is not necessarily increase at the same speed as home values in most areas. Furthermore, the price-to-rent ratio in 2015 is not displaying a clear pattern with how an MSA lands along each axis. 
+
+This scatterplot displays real rent growth compared to real rent growth from 2015 to 2025. I filled in each dot depending on its price to rent ratio in 2015. The color scheme is viridis, aligned with the findings with Liu and Heer (2018) on filling in values with color that changes consistently in both luminosity and hue.[^4] The plot reveals that in most MSAs, real home price growth outran real rent price growth, illuminating that rent did not necessarily increase at the same speed as home values in most areas. Furthermore, the price-to-rent ratio in 2015 is not displaying a clear pattern with how an MSA lands along each axis. 
 
 I label San Jose, here, to elucidate where the MSA with the greatest buy-rent disparity in 2025 lands, and it turns out that its home prices grew around 40% while its rent prices *declined*, in real dollars. 
 
@@ -749,9 +754,9 @@ I label San Jose, here, to elucidate where the MSA with the greatest buy-rent di
 
 The goal of this project was to excavate hidden patterns in US housing prices that aggregate statistics elide. Taking data at the aggregate at face value, calculating the increase in housing prices yields an increase of **`r p_diff`%** from 2000 to 2026. If one were to report this number in a news report, for instance, it would not be an incorrect calculation. 
 
-But, as I hope I have shown, its evaluative power is limited for several reasons, which I try to resolve. I first show how using real values eliminates the effect that inflation had on the increase in home prices, which reveals that homes have gotten approximately 50\% more expensive net inflation. Second, I examine at a more granular geography through comparing the distributions of home prices by MSAs. And third, I calculate an index to compare how expensive it is to buy a home versus rent a home in a given area compared to the national average, and I find that real home prices outran real rent prices in the last decade, which would not have been revealed solely examining home values. 
+But, as I hope I have shown, its evaluative power is limited for several reasons, which I try to resolve. I first show how using real values eliminates the effect that inflation had on the increase in home prices, which reveals that homes have gotten approximately 50\% more expensive net inflation. Second, I examine at a more granular geography through comparing the distributions of home values and prices by MSAs, and I find an expanding distribution into higher real home values. And third, I calculate an index to compare how expensive it is to buy a home versus rent a home in a given area compared to the national average, and I find that real home prices outran real rent prices in the last decade, which would not have been revealed solely examining home values. 
 
-The data visualized here reflects the complexity of the housing crisis as a whole. In many instances throughout these plots, regions that many would view as dissimilar appeared as experiencing similar trends, such as rural and urban MSAs appearing among the regions whose housing prices grew the most, or whose housing prices are the most extreme relative to rent prices.  Solutions to the byzantine issue that is the housing crisis were not spotlighted here in this project, nor resolved. Ultimately, however, what is clear is that housing prices relative to rent has increased dramatically. We must deeply contemplate how we can reconcile housing as our chief and ever-returning household investment while also being---and staying---attainable for all.
+The data visualized here reflects the complexity of the housing crisis as a whole. In many instances throughout these plots, regions that many would view as dissimilar appeared as experiencing similar trends, such as rural and urban MSAs appearing among the regions whose housing prices grew the most, as well as among where housing prices are the most extreme relative to rent prices.  Solutions to the byzantine issue that is the housing crisis were not spotlighted here in this project, nor resolved. Ultimately, however, what is clear is that housing prices relative to rent has increased dramatically. It now is up to us to deeply contemplate how we can reconcile keeping housing as our chief and ever-returning household investment while also being---and staying---attainable for all.
 
 ## References
 
