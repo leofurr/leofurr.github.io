@@ -16,6 +16,7 @@ library(scales)
 library(DescTools)
 library(stringr)
 library(ggdist)
+library(ggrepel)
 options(digits = 2)
 source(here("pages", "project", "src", "functions", "save_plot_as_png.R"))
 ```
@@ -62,21 +63,18 @@ The housing market’s daunting barrier to entry contributes heavily to the gene
 
 As such, when the promise of a house slips away, so too does any hope in financial security---let alone upward mobility. Housing is by and large a permanent fixture of people’s budgets. In other words, shelter, whether it be through owning a home or renting, is not viewed as discretionary. So when housing becomes more expensive, it crowds out the room in the rest of people’s budgets for other more discretionary items. This makes it especially disquieting for people when housing prices increase. 
 
-Existing home sales reached a 16-yeear low: https://www.nytimes.com/2026/12/09/business/economy/home-sales-interest-rates.html 
-
 But although this has made it a cross-cutting national---and even global---pressure point for those who do not own homes, if housing prices have increased, it does not a blanket affliction. When housing prices increase dramatically, people who own homes gain wealth, while people who do not now must spend more to break into the market. Housing prices may therefore be a window into not wealth evaporation, per se, but rather wealth inequality. 
 
-Yet does that mean that housing prices in the United States have fluctuated evenly? That is, are there regions where housing prices have exacerbated far worse than the rest of the country? And on the other side of that coin, are there areas where housing prices have relatively stagnated, or even become cheaper? If we can understand the regions Where housing prices have most dramatically increased, we may understand too where wealth inequality has most intensified. Perhaps, then, we can understand what region-level characteristics are correlated with wealth inequality and this knowledge to better scrutinize local policy to ensure it aligns with the American Dream.
-
-I consequently use data from Zillow [exact source expanded upon] to dissect and disaggregate trends in housing in the United States over time. I look at three factors: housing prices, rental prices, and construction, and DO WHAT?
+Yet does that mean that housing prices in the United States have fluctuated evenly? That is, are there regions where housing prices have exacerbated far worse than the rest of the country? And on the other side of that coin, are there areas where housing prices have relatively stagnated, or even become cheaper? Renting may be an influencing factor as well, as if home prices increase more then rents do, then people may be locked into renting while home ownership becomes less attainable. If we can understand the regions Where housing prices have most dramatically increased, we may understand too where wealth inequality has most intensified. Perhaps, then, we can understand what region-level characteristics are correlated with wealth inequality and this knowledge to better scrutinize local policy to ensure it aligns with the American Dream.
 
 I have two guiding questions as I begin to gauge the evolution of housing prices in the United States: 
 - What are the national trends in housing prices in the United States over time? Can I quantify the trend with a single number?
-- What can be gleaned from zooming in to the region-level data, and comparing housing prices with rental prices and construction prices?
+- What can be gleaned from zooming in to the region-level data, and comparing housing prices with rental prices and the construction of new homes?
+
+I consequently use data from Zillow to dissect and disaggregate trends in housing in the United States over time in three steps. I first proceed by controlling for the effect of inflation on the increase in housing prices. I then zoom it at the MSA level, and visualize how the distribution of housing prices across the US has evolved over time, as well as understanding how new construction of homes fits into home price growth in regions. Finally, I create an index to compare housing prices to rental prices in a region as a proxy for the difficulty to break into the housing market as a renter, and I display graphs to compare this index across regions.
 
 I am confident that if we have a more nuanced understanding of housing prices in the United States, we will be better equipped to understand inequality and, in turn, the political headwinds of our time.  
 
-[SPECIFY - IS THIS A POLITICAL UNDERSTANDING QUESTION OR A POLICY QUESTION?]
 
 ## Data:
 
@@ -86,7 +84,7 @@ I obtain rental data from Zillow's Zillow Observed Rent Index (ZORI). ZORI measu
 
 The data on new construction sales records the number of unique new construction homes that were sold. This measure, however, is not smoothed, so it is affected by the seasonality of the housing market (namely, natural rises in sales, construction, and rents in the warmer months).
 
-I obtain data for the number of sales and the median sale price from Zillow's .
+I obtain data for the number of sales and the median sale price from Zillow's Salescount Nowcast.
 
 For all data that uses prices, I convert the prices from nominal to real dollars using the FRED CPI data (https://fred.stlouisfed.org/series/CPIAUCSL). They are set to October 2026. 
 
@@ -141,7 +139,7 @@ p_diff = ((change[2] / change[1]) - 1) * 100
 ```
  
 
-At the aggregate, housing prices have increased from `r scales::dollar(change[1])` to `r scales::dollar(change[2])` from January of 2000 until September of this year, a **`r p_diff`%** difference. This is quite the change, and if this was a news article, would be the number reported---but it does not tell the full story. This headline number conceals variation in price at more granular geographies, and I am yet to explore how housing prices intertwine with rental prices and construction amount. Furthermore, this number does not count for inflation. That is, much of the increase is being caused by the depreciation in the currency being used to measure prices itself, not necessarily only an increase in the value (and thus the price) of a given house. 
+The line graph above displays the average housing price in the United States over time. At the aggregate, housing prices have increased from `r scales::dollar(change[1])` to `r scales::dollar(change[2])` from January of 2000 until September of this year, a **`r p_diff`%** difference. This is quite the change, and if this was a news article, would be the number reported---but it does not tell the full story. This headline number conceals variation in price at more granular geographies, and I am yet to explore how housing prices intertwine with rental prices and construction amount. Furthermore, this number does not count for inflation. That is, much of the increase is being caused by the depreciation in the currency being used to measure prices itself, not necessarily only an increase in the value (and thus the price) of a given house. 
 
 I proceed by evaluating the increase in housing prices in real dollars, and recalculating this headline number, then follow by looking at how prices vary by geographical area.
 
@@ -203,19 +201,15 @@ end_real   <- last(us_real$price_real)
 p_diff_real <- (end_real / start_real - 1) * 100
 ```
 
-As it turns out, when accounting for the effects of inflation, housing prices still increased over the window from `r scales::dollar(start_real)` to `r scales::dollar(end_real)`, a difference of **`r p_diff_real`%**, but the increase appears much more affected by cyclical trends (the 2008 housing crisis, to wit), and less sharply upwards than the nominal graph portrays. Still, housing has indeed become more valuable now than compared to 2000, even when accounting for how much a dollar can buy during each time period, and the difference is not marginal.
+The line graph above is the same as the first one, except for dollars being calculated in terms of real values instead of nominal. As it turns out, when accounting for the effects of inflation, housing prices still increased over the window from `r scales::dollar(start_real)` to `r scales::dollar(end_real)`, a difference of **`r p_diff_real`%**, but the increase appears much more affected by cyclical trends (the 2008 housing crisis, to wit), and less sharply upwards than the nominal graph portrays. Still, housing has indeed become more valuable now than compared to 2000, even when accounting for how much a dollar can buy during each time period, and the difference is not marginal.
 
 But even equipped with this new insight into home values increasing even accounting for inflation, there may be underlying differences in the distribution of housing prices per geographic area. I consequently study housing prices per Metropolitan Statistical Area (MSA) in the following graphs.
 
-## Summary Statistics
-
-Data Coverage Note: I have housing prices since January of 2000, but only have rental prices since January of 2015 and home construction since January of 2018. 
-
-## Home Prices Distribution, 2026
+### Home Prices Distribution, 2026
 
 But how do the distributions of home value prices look? I want to use a histogram to look at this, as it can clearly show a distribution of a variable of discrete values. 
 
-```{r, value hist}
+```{r, hist}
 #| message: false
 #| warning: false
 #| include: false
@@ -223,19 +217,27 @@ But how do the distributions of home value prices look? I want to use a histogra
 # create plot for distribution of prices across MSAs
 p_hist <- 
   zillow_cleaned_msa |>
-  filter(year == 2026) |> 
+  filter(year == 2026) |>
+  group_by(RegionID) |>
+  summarize(price_real = mean(price_real, na.rm = TRUE), .groups = "drop") |>
   ggplot(mapping = aes(x = price_real)) +
-  geom_histogram(fill = "cornflowerblue") + 
+  geom_histogram(fill = "cornflowerblue", binwidth = 50000, boundary = 0) + 
+  scale_x_continuous(
+    breaks = scales::breaks_width(200000),
+    labels = scales::label_dollar(scale_cut = scales::cut_short_scale())
+  ) +
   labs(
-    title = "Distribution of Avg Housing Prices per MSA, 2026, is Positively Skewed",
+    title = str_wrap("Distribution of Avg Housing Prices per MSA, 2026, is Positively Skewed", width = 40),
     x = "Price",
     y = "Count",
     caption = "Source: Zillow"
-         ) + 
-  theme_pander()
-
+  ) + 
+  theme_pander() +
+  theme(
+    axis.ticks.x  = element_line(color = "grey30"),
+    axis.ticks.length.x = unit(4, "pt")
+  )
 ```
-
 <!-- SAVE PLOT AS PNG -->
 
 ```{r, saveplot-hist}
@@ -252,9 +254,9 @@ save_plot_as_png(
 
 ![Caption Text](/pages/project/figs/prices_histogram.png){width=80% fig-alt="This is alt-text for describing the plot for screen readers ..."}
 
-At the MSA level, housing prices are very positively skewed, meaning most MSAs have a lower average housing price; although there are many MSAs with a much higher average housing price. [EXPLAIN MORE]
+Each bin in the histogram represents a window \$50k, and if an MSA's average housing price falls within said window, it adds to that bin's count. At the MSA level, housing prices are very positively skewed, meaning most MSAs have a lower average housing price; although there are many MSAs with a much higher average housing price. Most MSAs fall somewhere between \$150K and \$300K, and the vast majority are within \$100k to \$400k. 
 
-There may be some merit, however, to understanding how the distributions over time fluctuate. I therefore use violin plots for five-year along with the recommendation of Correll and Gleicher (2014) to show distributional data. The distributions are of means of each MSA area in a given year, so perhaps it does not perfectly reflect the intention of the plots for this paper (that is, to reflect repeated samples of the same population. In my graph, the samples are of different MSAs). Despite this, I believe they still can be used to understand how the distributions vary over time. 
+There may be some merit, however, to understanding how the distributions over time fluctuate, and not just the distribution in 2026. I therefore use violin plots for five-year along with the recommendation of Correll and Gleicher (2014) to show distributional data.[^2] The distributions are of means of each MSA area in a given year, so perhaps it does not perfectly reflect the intention of the plots for this paper (that is, to reflect repeated samples of the same population. In my graph, the samples are of different MSAs). Despite this, I believe they still can be used to understand how the distributions vary over time. 
 
 ```{r, violin-prep}
 #| message: false
@@ -316,7 +318,7 @@ save_plot_as_png(
 
 ![Caption Text](/pages/project/figs/prices_violin_period.png){width=80% fig-alt="This is alt-text for describing the plot for screen readers ..."}
 
-The violin plots reveal how the distributions of average housing prices among each MSA have evolved over time. The height, driven by outliers, has indeed grown, but the distribution now spans wider than before as well. These patterns signal that the stock of housing is escaping a band where it may be more affordable, as more areas have housing prices that are being, on average, higher.
+The violin plots reveal how the distributions of average housing prices among each MSA have evolved over time. Each violin represents the distribution for a 5-year average. The width of each is determined by how much of the distribtion is around that y-axis value. The plots show that most recently, the height, driven by outliers, has indeed grown, but the distribution now spans wider toward the bottom than before as well. These patterns signal that the stock of housing is escaping a band where it may be more affordable, as more areas have housing prices that are being, on average, higher.
 
 ```{r, box-avgs}
 #| message: false
@@ -360,7 +362,7 @@ save_plot_as_png(
 ```
 
 ![Caption Text](/pages/project/figs/p_box_period.png){width=80% fig-alt="This is alt-text for describing the plot for screen readers ..."}
-The box plots corroborate the pattern of the violin plots. The expansion of the third quartile is especially interesting: within the past 6 years, it appears as if the houses between the 50th and 75th percentile are now more expensive than before. The increase in housing prices, then, perhaps is being driven by the upper houses leaving the lower-priced houses behind, implying some divergence is taking place. 
+Box plots of the same windows corroborate the pattern of the violin plots. Each plot shows the different quartiles: the first and fourth are fenced in by the whiskers, while the second and third lay within the box. The expansion of the third quartile is especially interesting: within the past 6 years, it appears as if the houses between the 50th and 75th percentile are now more expensive than before. The increase in housing prices, then, perhaps is being driven by the upper houses leaving the lower-priced houses behind, implying some divergence is taking place. 
 
 ## Metros with the largest change over time
 
@@ -419,6 +421,9 @@ save_plot_as_png(plot = p_dumbbell, file_name = "prices_dumbbell.png")
 ```
 
 ![Caption Text](/pages/project/figs/prices_dumbbell.png){width=80% fig-alt="This is alt-text for describing the plot for screen readers ..."}
+
+I wanted to better understand *which* metros changed the most over time. I used a dumbbell plot and plotted the 25 MSAs with the most percentage change in average housing prices from 2000 to 2025, to understand whether there was an immediately identifiable common identifier among the areas (such as all of them belonging to the same state).
+
 ## Median Sale Price Over Time
 
 ```{r, med-sale-prep}
@@ -473,8 +478,6 @@ save_plot_as_png(plot = p_sale_box, file_name = "sale_price_box_time.png")
 ![Caption Text](/pages/project/figs/sale_price_box_time.png){width=80% fig-alt="This is alt-text for describing the plot for screen readers ..."}
 
 ### Rental Prices in the US
-
-[PLACEHOLDER]
 
 Graph about the correlation between housing construction and home prices (are there clear affects on the supply-side on housing prices? What about rental prices?) Look at the aggregate and then also at the state/MSA
 - Use a varying alpha from the correlation line, directly annotate the r on the graph 
@@ -543,7 +546,7 @@ save_plot_as_png(
 
 ![Caption Text](/pages/project/figs/const_prices_corr.png){width=80% fig-alt="This is alt-text for describing the plot for screen readers ..."}
 
-Note: I changed the alphas of the points to fade when further from the correlation, according to the findings of Strain et al.[^1]
+Note: I changed the alphas of the points to fade when further from the correlation, according to the findings of Strain et al.[^3]
 
 The correlation between housing prices and construction is 0.12, which is counter to what I would expect if supply-and-demand were to hold true (more construction leads to more supply which decreases price).
 There are some issues with this plot, namely that sampling is not independent (multiple MSAs show up in different years). Also, construction likely has some sort of lagged effect, perhaps into the next month or the next year. I want to create a plot or edit the data to reflect this lag (and also make independence valid) by looking at the change in housing prices (perhaps relative to the national trend?) following construction. I have to think about it more. Also how I can control for larger metros.
@@ -555,7 +558,7 @@ There are some issues with this plot, namely that sampling is not independent (m
 #| message: false
 #| warning: false
 #| include: false
-#| 
+
 start_yr <- 2018
 end_yr   <- 2025
 
@@ -582,15 +585,32 @@ msa_growth <- zillow_cleaned_msa |>
     .groups = "drop"
   )
 
-p_share_growth <- 
-  msa_share |>
+# combine, fit the line, and fade points by distance from it
+share_growth <- msa_share |>
   inner_join(msa_growth, by = "RegionID") |>
-  filter(is.finite(price_growth)) |>
+  filter(is.finite(price_growth))
+
+fit_share <- lm(price_growth ~ new_share, data = share_growth)
+
+share_growth <- share_growth |>
+  mutate(resid_sd = abs(resid(fit_share)) / sd(resid(fit_share)),
+         alpha    = 0.25^resid_sd)
+
+r_share <- cor(share_growth$new_share, share_growth$price_growth)
+
+p_share_growth <- 
+  share_growth |>
   ggplot(aes(x = new_share, y = price_growth)) +
-  geom_point(alpha = 0.6) +
+  geom_point(aes(alpha = alpha)) +
   geom_smooth(method = "lm", se = FALSE, color = "cornflowerblue") +
+  scale_alpha_identity() +
   scale_x_continuous(labels = scales::label_percent()) +
   scale_y_continuous(labels = scales::label_percent()) +
+  annotate("text",
+           x = Inf, y = Inf,
+           label = paste0("r = ", round(r_share, 2)),
+           hjust = 1.1, vjust = 1.5,
+           size = 5) +
   labs(
     title = "New Construction Share of Sales vs. Real Home Price Growth per MSA",
     subtitle = paste0(start_yr, "–", end_yr, ", real prices in January 2026 dollars"),
@@ -617,15 +637,7 @@ save_plot_as_png(
 
 ## Buy-Rent Disparity Index
 
-Rental prices are obviously closely related to housing prices. However, it is perhaps the case that...
-Housing price / rental price disparity index:
-- Construct for each MSA a ratio of avg home price to rental price
-- Make a distribution graph of that (raincloud plot?)
-- Merge in population/income information, see if there is any relationship between this index and income per capita? 
-
-I calculate the Buy-Rent Disparity Index by first...
-I normalize it to the US values by 
-
+Rental prices are obviously closely related to housing prices. However, if the goal of understanding housing prices is to understand the difficulty attaining wealth---and whether that varies by location--- is perhaps the case that the difference between a region's housing price and its rent can give us a glimpse into this effect. For each MSA, I compute the buy-rent disparity index as average home value divided by average rent for a year, and then divide it by the US ratio and multiply by 100 to yield a national comparison measure. When above 100, buying is cheaper than renting relative to the US, while when below 100, it is the opposite.
 
 ```{r, bri-setup}
 #| message: false
@@ -681,6 +693,8 @@ p_bri_ranked <-
 
 ```
 
+Observing some of the regions with the highest and lowest values reveals some interesting findings. San Jose ranks at the top, so we might expect other high-density, growing urban areas to follow. But then right behind comes Jackson, WY, Herber, UT, two skiing-heavy locations, and Ocean City, NJ, another tourist destination. Among the lowest rank rural areas, many of which are southern, but also including some from the Northeast and Midwest. Potential explanations can be drawn, but before any more conclusive patterns can be identified, it is worth examining how the distibutions of this index have changed over time. 
+
 ```{r, bri-raincloud}
 #| message: false
 #| warning: false
@@ -690,10 +704,11 @@ p_bri_raincloud <-
   msa_ratio |>
   filter(year %in% c(2015, 2020, 2025)) |>
   ggplot(aes(x = factor(year), y = pr_ratio)) +
-  stat_halfeye(adjust = 0.5, width = 0.6, justification = -0.2,
+  stat_halfeye(adjust = 0.5, width = 0.5, justification = -0.15,
                .width = 0, point_colour = NA, fill = "cornflowerblue") +
-  geom_boxplot(width = 0.12, outlier.shape = NA) +
-  stat_dots(side = "left", justification = 1.1, color = "grey40") +
+  geom_boxplot(width = 0.1, outlier.shape = NA) +
+  stat_dots(side = "left", justification = 1.15, width = 0.3,
+            color = "grey40", fill = "grey40") +
   coord_flip() +
   labs(
     title = "Distribution of Price-to-Rent Ratios Across MSAs",
@@ -725,8 +740,78 @@ save_plot_as_png(
 ```
 
 ![Caption Text](/pages/project/figs/bri_ranked.png){width=80% fig-alt="This is alt-text for describing the plot for screen readers ..."}
+The figure above plots the indexes in raincloud plots across which are used to show the distribution
 
 ![Caption Text](/pages/project/figs/bri_raincloud.png){width=80% fig-alt="This is alt-text for describing the plot for screen readers ..."}
+```{r, rentpriceco}
+#| message: false
+#| warning: false
+#| include: false
+
+g_start <- 2015
+g_end   <- 2025
+
+key_msas <- c("San Jose, CA")
+
+msa_pr_growth <- zillow_cleaned_msa |>
+  filter(year %in% c(g_start, g_end)) |>
+  group_by(RegionID, RegionName, year) |>
+  summarize(price      = mean(price, na.rm = TRUE),
+            rent       = mean(rent, na.rm = TRUE),
+            price_real = mean(price_real, na.rm = TRUE),
+            rent_real  = mean(rent_real, na.rm = TRUE),
+            .groups = "drop") |>
+  group_by(RegionID, RegionName) |>
+  summarize(
+    price_growth   = price_real[year == g_end] / price_real[year == g_start] - 1,
+    rent_growth    = rent_real[year == g_end]  / rent_real[year == g_start]  - 1,
+    pr_ratio_start = price[year == g_start] / (12 * rent[year == g_start]),
+    .groups = "drop"
+  ) |>
+  filter(is.finite(price_growth), is.finite(rent_growth), is.finite(pr_ratio_start)) |>
+  mutate(label = if_else(RegionName %in% key_msas,
+                         str_remove(RegionName, ",.*$"),   # "San Jose, CA" -> "San Jose"
+                         NA_character_))
+
+p_price_rent_growth <- 
+  msa_pr_growth |>
+  ggplot(aes(x = rent_growth, y = price_growth, color = pr_ratio_start)) +
+  geom_abline(slope = 1, intercept = 0, linetype = "dashed", color = "grey50") +
+  geom_point(size = 2, alpha = 0.8) +
+  # black ring around the labeled metros so they stand out
+  geom_point(data = filter(msa_pr_growth, !is.na(label)),
+             shape = 21, size = 3.5, color = "black", stroke = 1) +
+  geom_text_repel(aes(label = label),
+                  color = "black", size = 3.5,
+                  box.padding = 0.5, min.segment.length = 0,
+                  seed = 42, na.rm = TRUE) +
+  scale_color_viridis_c(name = paste0("Price-to-rent\nratio, ", g_start)) +
+  scale_x_continuous(labels = scales::label_percent()) +
+  scale_y_continuous(labels = scales::label_percent()) +
+  labs(
+    title = "Home Prices Outran Rents",
+    subtitle = paste0("Real growth per MSA, ", g_start, "–", g_end,
+                      "; above the dashed line, prices grew faster than rents"),
+    x = "Real Rent Growth",
+    y = "Real Home Price Growth",
+    caption = "Source: Zillow"
+  ) +
+  theme_pander()
+```
+
+```{r, saveplot-rentpriceco}
+#| message: false
+#| warning: false
+#| include: false
+
+# save the plot as a .png file using the save_plot_as_png()
+save_plot_as_png(
+  plot = p_price_rent_growth,
+  file_name = "price_rent_growth.png"
+)
+```
+
+![Caption Text](/pages/project/figs/price_rent_growth.png){width=80% fig-alt="This is alt-text for describing the plot for screen readers ..."}
 
 ## Notes
 Make caption text with source for each plot

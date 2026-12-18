@@ -163,20 +163,18 @@ ul.task-list li input[type="checkbox"] {
 <p>If one were to consider the most significant political issues of today, affordability emerges as preeminent. In an exit poll after the most recent US midterm election, 60% of respondents reported “inflation and the cost of living” as a top-five most important issue that motivated their vote. (https://navigatorresearch.org/the-receipts-costs-drove-the-blue-wave/) Jobs and the economy, closely intertwined with affordability, came in second at 39%.</p>
 <p>The housing market’s daunting barrier to entry contributes heavily to the general malaise that people have about affordability, the economy, and their future, and it is especially acute for younger generations. For many, owning a house with a “white picket fence” is seen as inextricable with the American Dream. Housing is not just aspirational because it is a consumption good, though, like a car or a flat-screen TV might be. Rather, it is an investment whose true worth comes from what can be reaped in the future, making it <em>the</em> vehicle for wealth accumulation, and through that, financial security.</p>
 <p>As such, when the promise of a house slips away, so too does any hope in financial security—let alone upward mobility. Housing is by and large a permanent fixture of people’s budgets. In other words, shelter, whether it be through owning a home or renting, is not viewed as discretionary. So when housing becomes more expensive, it crowds out the room in the rest of people’s budgets for other more discretionary items. This makes it especially disquieting for people when housing prices increase.</p>
-<p>Existing home sales reached a 16-yeear low: https://www.nytimes.com/2026/12/09/business/economy/home-sales-interest-rates.html</p>
 <p>But although this has made it a cross-cutting national—and even global—pressure point for those who do not own homes, if housing prices have increased, it does not a blanket affliction. When housing prices increase dramatically, people who own homes gain wealth, while people who do not now must spend more to break into the market. Housing prices may therefore be a window into not wealth evaporation, per se, but rather wealth inequality.</p>
-<p>Yet does that mean that housing prices in the United States have fluctuated evenly? That is, are there regions where housing prices have exacerbated far worse than the rest of the country? And on the other side of that coin, are there areas where housing prices have relatively stagnated, or even become cheaper? If we can understand the regions Where housing prices have most dramatically increased, we may understand too where wealth inequality has most intensified. Perhaps, then, we can understand what region-level characteristics are correlated with wealth inequality and this knowledge to better scrutinize local policy to ensure it aligns with the American Dream.</p>
-<p>I consequently use data from Zillow [exact source expanded upon] to dissect and disaggregate trends in housing in the United States over time. I look at three factors: housing prices, rental prices, and construction, and DO WHAT?</p>
-<p>I have two guiding questions as I begin to gauge the evolution of housing prices in the United States: - What are the national trends in housing prices in the United States over time? Can I quantify the trend with a single number? - What can be gleaned from zooming in to the region-level data, and comparing housing prices with rental prices and construction prices?</p>
+<p>Yet does that mean that housing prices in the United States have fluctuated evenly? That is, are there regions where housing prices have exacerbated far worse than the rest of the country? And on the other side of that coin, are there areas where housing prices have relatively stagnated, or even become cheaper? Renting may be an influencing factor as well, as if home prices increase more then rents do, then people may be locked into renting while home ownership becomes less attainable. If we can understand the regions Where housing prices have most dramatically increased, we may understand too where wealth inequality has most intensified. Perhaps, then, we can understand what region-level characteristics are correlated with wealth inequality and this knowledge to better scrutinize local policy to ensure it aligns with the American Dream.</p>
+<p>I have two guiding questions as I begin to gauge the evolution of housing prices in the United States: - What are the national trends in housing prices in the United States over time? Can I quantify the trend with a single number? - What can be gleaned from zooming in to the region-level data, and comparing housing prices with rental prices and the construction of new homes?</p>
+<p>I consequently use data from Zillow to dissect and disaggregate trends in housing in the United States over time in three steps. I first proceed by controlling for the effect of inflation on the increase in housing prices. I then zoom it at the MSA level, and visualize how the distribution of housing prices across the US has evolved over time, as well as understanding how new construction of homes fits into home price growth in regions. Finally, I create an index to compare housing prices to rental prices in a region as a proxy for the difficulty to break into the housing market as a renter, and I display graphs to compare this index across regions.</p>
 <p>I am confident that if we have a more nuanced understanding of housing prices in the United States, we will be better equipped to understand inequality and, in turn, the political headwinds of our time.</p>
-<p>[SPECIFY - IS THIS A POLITICAL UNDERSTANDING QUESTION OR A POLICY QUESTION?]</p>
 </section>
 <section id="data" class="level2">
 <h2 class="anchored" data-anchor-id="data">Data:</h2>
 <p>All my housing data is from <a href="https://www.zillow.com/research/data/">Zillow</a>. Home values are taken from the Zillow Home Value Index prices at the US level, which includes data at both the national level and at MSA granularity. The values are housing prices for all homes (including both single-family residences and co-ops), smoothed and seasonally adjusted. The value represents the typical home value in the 35th to 65th percentile.</p>
 <p>I obtain rental data from Zillow’s Zillow Observed Rent Index (ZORI). ZORI measures the typical rent price in an area, but it is weighted for the entire stock of housing so it is not dependent on what happens to be on the market during the tabulation. As with the housing prices data, it is smoothed and recorded for both single-family homes and for condos.</p>
 <p>The data on new construction sales records the number of unique new construction homes that were sold. This measure, however, is not smoothed, so it is affected by the seasonality of the housing market (namely, natural rises in sales, construction, and rents in the warmer months).</p>
-<p>I obtain data for the number of sales and the median sale price from Zillow’s .</p>
+<p>I obtain data for the number of sales and the median sale price from Zillow’s Salescount Nowcast.</p>
 <p>For all data that uses prices, I convert the prices from nominal to real dollars using the FRED CPI data (https://fred.stlouisfed.org/series/CPIAUCSL). They are set to October 2026.</p>
 </section>
 <section id="aggregate-analysis" class="level2">
@@ -188,7 +186,7 @@ ul.task-list li input[type="checkbox"] {
 <figcaption>Caption Text</figcaption>
 </figure>
 </div>
-<p>At the aggregate, housing prices have increased from $122,626 to $366,157 from January of 2000 until September of this year, a <strong>198.6%</strong> difference. This is quite the change, and if this was a news article, would be the number reported—but it does not tell the full story. This headline number conceals variation in price at more granular geographies, and I am yet to explore how housing prices intertwine with rental prices and construction amount. Furthermore, this number does not count for inflation. That is, much of the increase is being caused by the depreciation in the currency being used to measure prices itself, not necessarily only an increase in the value (and thus the price) of a given house.</p>
+<p>The line graph above displays the average housing price in the United States over time. At the aggregate, housing prices have increased from $122,626 to $366,157 from January of 2000 until September of this year, a <strong>198.6%</strong> difference. This is quite the change, and if this was a news article, would be the number reported—but it does not tell the full story. This headline number conceals variation in price at more granular geographies, and I am yet to explore how housing prices intertwine with rental prices and construction amount. Furthermore, this number does not count for inflation. That is, much of the increase is being caused by the depreciation in the currency being used to measure prices itself, not necessarily only an increase in the value (and thus the price) of a given house.</p>
 <p>I proceed by evaluating the increase in housing prices in real dollars, and recalculating this headline number, then follow by looking at how prices vary by geographical area.</p>
 </section>
 <section id="digging-deeper" class="level2">
@@ -202,16 +200,11 @@ ul.task-list li input[type="checkbox"] {
 <figcaption>Caption Text</figcaption>
 </figure>
 </div>
-<p>As it turns out, when accounting for the effects of inflation, housing prices still increased over the window from $244,437 to $367,440, a difference of <strong>50.32%</strong>, but the increase appears much more affected by cyclical trends (the 2008 housing crisis, to wit), and less sharply upwards than the nominal graph portrays. Still, housing has indeed become more valuable now than compared to 2000, even when accounting for how much a dollar can buy during each time period, and the difference is not marginal.</p>
+<p>The line graph above is the same as the first one, except for dollars being calculated in terms of real values instead of nominal. As it turns out, when accounting for the effects of inflation, housing prices still increased over the window from $244,437 to $367,440, a difference of <strong>50.32%</strong>, but the increase appears much more affected by cyclical trends (the 2008 housing crisis, to wit), and less sharply upwards than the nominal graph portrays. Still, housing has indeed become more valuable now than compared to 2000, even when accounting for how much a dollar can buy during each time period, and the difference is not marginal.</p>
 <p>But even equipped with this new insight into home values increasing even accounting for inflation, there may be underlying differences in the distribution of housing prices per geographic area. I consequently study housing prices per Metropolitan Statistical Area (MSA) in the following graphs.</p>
 </section>
-</section>
-<section id="summary-statistics" class="level2">
-<h2 class="anchored" data-anchor-id="summary-statistics">Summary Statistics</h2>
-<p>Data Coverage Note: I have housing prices since January of 2000, but only have rental prices since January of 2015 and home construction since January of 2018.</p>
-</section>
-<section id="home-prices-distribution-2026" class="level2">
-<h2 class="anchored" data-anchor-id="home-prices-distribution-2026">Home Prices Distribution, 2026</h2>
+<section id="home-prices-distribution-2026" class="level3">
+<h3 class="anchored" data-anchor-id="home-prices-distribution-2026">Home Prices Distribution, 2026</h3>
 <p>But how do the distributions of home value prices look? I want to use a histogram to look at this, as it can clearly show a distribution of a variable of discrete values.</p>
 <!-- SAVE PLOT AS PNG -->
 <div class="quarto-figure quarto-figure-center">
@@ -220,8 +213,8 @@ ul.task-list li input[type="checkbox"] {
 <figcaption>Caption Text</figcaption>
 </figure>
 </div>
-<p>At the MSA level, housing prices are very positively skewed, meaning most MSAs have a lower average housing price; although there are many MSAs with a much higher average housing price. [EXPLAIN MORE]</p>
-<p>There may be some merit, however, to understanding how the distributions over time fluctuate. I therefore use violin plots for five-year along with the recommendation of Correll and Gleicher (2014) to show distributional data. The distributions are of means of each MSA area in a given year, so perhaps it does not perfectly reflect the intention of the plots for this paper (that is, to reflect repeated samples of the same population. In my graph, the samples are of different MSAs). Despite this, I believe they still can be used to understand how the distributions vary over time.</p>
+<p>Each bin in the histogram represents a window $50k, and if an MSA’s average housing price falls within said window, it adds to that bin’s count. At the MSA level, housing prices are very positively skewed, meaning most MSAs have a lower average housing price; although there are many MSAs with a much higher average housing price. Most MSAs fall somewhere between $150K and $300K, and the vast majority are within $100k to $400k.</p>
+<p>There may be some merit, however, to understanding how the distributions over time fluctuate, and not just the distribution in 2026. I therefore use violin plots for five-year along with the recommendation of Correll and Gleicher (2014) to show distributional data.[^2] The distributions are of means of each MSA area in a given year, so perhaps it does not perfectly reflect the intention of the plots for this paper (that is, to reflect repeated samples of the same population. In my graph, the samples are of different MSAs). Despite this, I believe they still can be used to understand how the distributions vary over time.</p>
 <!-- SAVE PLOT AS PNG -->
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -229,13 +222,23 @@ ul.task-list li input[type="checkbox"] {
 <figcaption>Caption Text</figcaption>
 </figure>
 </div>
-<p>The violin plots reveal how the distributions of average housing prices among each MSA have evolved over time. The height, driven by outliers, has indeed grown, but the distribution now spans wider than before as well. These patterns signal that the stock of housing is escaping a band where it may be more affordable, as more areas have housing prices that are being, on average, higher.</p>
+<p>The violin plots reveal how the distributions of average housing prices among each MSA have evolved over time. Each violin represents the distribution for a 5-year average. The width of each is determined by how much of the distribtion is around that y-axis value. The plots show that most recently, the height, driven by outliers, has indeed grown, but the distribution now spans wider toward the bottom than before as well. These patterns signal that the stock of housing is escaping a band where it may be more affordable, as more areas have housing prices that are being, on average, higher.</p>
 <!-- SAVE PLOT AS PNG -->
-<p><img src="../..\pages/project/figs/p_box_period.png" class="img-fluid" style="width:80.0%" alt="This is alt-text for describing the plot for screen readers ..."> The box plots corroborate the pattern of the violin plots. The expansion of the third quartile is especially interesting: within the past 6 years, it appears as if the houses between the 50th and 75th percentile are now more expensive than before. The increase in housing prices, then, perhaps is being driven by the upper houses leaving the lower-priced houses behind, implying some divergence is taking place.</p>
+<p><img src="../..\pages/project/figs/p_box_period.png" class="img-fluid" style="width:80.0%" alt="This is alt-text for describing the plot for screen readers ..."> Box plots of the same windows corroborate the pattern of the violin plots. Each plot shows the different quartiles: the first and fourth are fenced in by the whiskers, while the second and third lay within the box. The expansion of the third quartile is especially interesting: within the past 6 years, it appears as if the houses between the 50th and 75th percentile are now more expensive than before. The increase in housing prices, then, perhaps is being driven by the upper houses leaving the lower-priced houses behind, implying some divergence is taking place.</p>
+</section>
 </section>
 <section id="metros-with-the-largest-change-over-time" class="level2">
 <h2 class="anchored" data-anchor-id="metros-with-the-largest-change-over-time">Metros with the largest change over time</h2>
-<p><img src="../..\pages/project/figs/prices_dumbbell.png" class="img-fluid" style="width:80.0%" alt="This is alt-text for describing the plot for screen readers ..."> ## Median Sale Price Over Time</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../..\pages/project/figs/prices_dumbbell.png" class="img-fluid figure-img" style="width:80.0%" alt="This is alt-text for describing the plot for screen readers ..."></p>
+<figcaption>Caption Text</figcaption>
+</figure>
+</div>
+<p>I wanted to better understand <em>which</em> metros changed the most over time. I used a dumbbell plot and plotted the 25 MSAs with the most percentage change in average housing prices from 2000 to 2025, to understand whether there was an immediately identifiable common identifier among the areas (such as all of them belonging to the same state).</p>
+</section>
+<section id="median-sale-price-over-time" class="level2">
+<h2 class="anchored" data-anchor-id="median-sale-price-over-time">Median Sale Price Over Time</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../..\pages/project/figs/sale_price_box_time.png" class="img-fluid figure-img" style="width:80.0%" alt="This is alt-text for describing the plot for screen readers ..."></p>
@@ -244,7 +247,6 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <section id="rental-prices-in-the-us" class="level3">
 <h3 class="anchored" data-anchor-id="rental-prices-in-the-us">Rental Prices in the US</h3>
-<p>[PLACEHOLDER]</p>
 <p>Graph about the correlation between housing construction and home prices (are there clear affects on the supply-side on housing prices? What about rental prices?) Look at the aggregate and then also at the state/MSA - Use a varying alpha from the correlation line, directly annotate the r on the graph</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -252,7 +254,7 @@ ul.task-list li input[type="checkbox"] {
 <figcaption>Caption Text</figcaption>
 </figure>
 </div>
-<p>Note: I changed the alphas of the points to fade when further from the correlation, according to the findings of Strain et al.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p>Note: I changed the alphas of the points to fade when further from the correlation, according to the findings of Strain et al.[^3]</p>
 <p>The correlation between housing prices and construction is 0.12, which is counter to what I would expect if supply-and-demand were to hold true (more construction leads to more supply which decreases price). There are some issues with this plot, namely that sampling is not independent (multiple MSAs show up in different years). Also, construction likely has some sort of lagged effect, perhaps into the next month or the next year. I want to create a plot or edit the data to reflect this lag (and also make independence valid) by looking at the change in housing prices (perhaps relative to the national trend?) following construction. I have to think about it more. Also how I can control for larger metros.</p>
 </section>
 </section>
@@ -267,17 +269,18 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="buy-rent-disparity-index" class="level2">
 <h2 class="anchored" data-anchor-id="buy-rent-disparity-index">Buy-Rent Disparity Index</h2>
-<p>Rental prices are obviously closely related to housing prices. However, it is perhaps the case that… Housing price / rental price disparity index: - Construct for each MSA a ratio of avg home price to rental price - Make a distribution graph of that (raincloud plot?) - Merge in population/income information, see if there is any relationship between this index and income per capita?</p>
-<p>I calculate the Buy-Rent Disparity Index by first… I normalize it to the US values by</p>
+<p>Rental prices are obviously closely related to housing prices. However, if the goal of understanding housing prices is to understand the difficulty attaining wealth—and whether that varies by location— is perhaps the case that the difference between a region’s housing price and its rent can give us a glimpse into this effect. For each MSA, I compute the buy-rent disparity index as average home value divided by average rent for a year, and then divide it by the US ratio and multiply by 100 to yield a national comparison measure. When above 100, buying is cheaper than renting relative to the US, while when below 100, it is the opposite.</p>
+<p>Observing some of the regions with the highest and lowest values reveals some interesting findings. San Jose ranks at the top, so we might expect other high-density, growing urban areas to follow. But then right behind comes Jackson, WY, Herber, UT, two skiing-heavy locations, and Ocean City, NJ, another tourist destination. Among the lowest rank rural areas, many of which are southern, but also including some from the Northeast and Midwest. Potential explanations can be drawn, but before any more conclusive patterns can be identified, it is worth examining how the distibutions of this index have changed over time.</p>
+<p><img src="../..\pages/project/figs/bri_ranked.png" class="img-fluid" style="width:80.0%" alt="This is alt-text for describing the plot for screen readers ..."> The figure above plots the indexes in raincloud plots across which are used to show the distribution</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="../..\pages/project/figs/bri_ranked.png" class="img-fluid figure-img" style="width:80.0%" alt="This is alt-text for describing the plot for screen readers ..."></p>
+<p><img src="../..\pages/project/figs/bri_raincloud.png" class="img-fluid figure-img" style="width:80.0%" alt="This is alt-text for describing the plot for screen readers ..."></p>
 <figcaption>Caption Text</figcaption>
 </figure>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="../..\pages/project/figs/bri_raincloud.png" class="img-fluid figure-img" style="width:80.0%" alt="This is alt-text for describing the plot for screen readers ..."></p>
+<p><img src="../..\pages/project/figs/price_rent_growth.png" class="img-fluid figure-img" style="width:80.0%" alt="This is alt-text for describing the plot for screen readers ..."></p>
 <figcaption>Caption Text</figcaption>
 </figure>
 </div>
@@ -297,13 +300,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 </section>
 
-
-<div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
-
-<ol>
-<li id="fn1"><p>Strain et al.&nbsp;reference here<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-</ol>
-</section></div></main> <!-- /main -->
+</main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
